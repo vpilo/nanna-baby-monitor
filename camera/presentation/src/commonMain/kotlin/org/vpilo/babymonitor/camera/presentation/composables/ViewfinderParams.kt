@@ -7,6 +7,8 @@ import androidx.compose.ui.unit.IntSize
 internal data class ViewfinderParams(
     val cropScale: Float,
     val maxPan: Offset,
+    val containerSize: IntSize,
+    val frameSize: IntSize,
 ) {
     companion object {
         /**
@@ -21,7 +23,7 @@ internal data class ViewfinderParams(
             rotation: Int,
         ): ViewfinderParams {
             if (containerSize == IntSize.Zero || frameSize == IntSize.Zero) {
-                return ViewfinderParams(cropScale = 1f, maxPan = Offset.Zero)
+                return ViewfinderParams(cropScale = 1f, maxPan = Offset.Zero, containerSize, frameSize)
             }
 
             val rotated = rotation == 90 || rotation == 270
@@ -38,7 +40,7 @@ internal data class ViewfinderParams(
                     x = ((cropScale * width - containerSize.width) / 2f).coerceAtLeast(0f),
                     y = ((cropScale * height - containerSize.height) / 2f).coerceAtLeast(0f),
                 )
-            return ViewfinderParams(cropScale, maxPan)
+            return ViewfinderParams(cropScale, maxPan, containerSize, frameSize)
         }
     }
 }

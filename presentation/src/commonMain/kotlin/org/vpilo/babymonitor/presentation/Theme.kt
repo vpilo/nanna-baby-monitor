@@ -23,6 +23,8 @@ object Theme {
 
     object Borders {
         val Thin: Dp = 1.dp
+        val Thick: Dp = 3.dp
+        val Thicker: Dp = 5.dp
         val Rounded: Dp = 16.dp
     }
 }

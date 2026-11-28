@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -33,6 +34,7 @@ import org.vpilo.babymonitor.common.BuildInfo
 import org.vpilo.babymonitor.model.CaptureMode
 import org.vpilo.babymonitor.model.OpaqueVideoStream
 import org.vpilo.babymonitor.presentation.AppPreviewTheme
+import org.vpilo.babymonitor.presentation.Theme
 import org.vpilo.babymonitor.presentation.composables.Backdrop
 import org.vpilo.babymonitor.presentation.composables.FpsCounter
 import org.vpilo.babymonitor.presentation.composables.Tooltip
@@ -82,6 +84,7 @@ fun PanningVideoFeed(
 
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val isFeedActive = lifecycleState.isAtLeast(minLifecycleStateForVideoFeed)
+    var showPanningPosition by remember { mutableStateOf(false) }
 
     Box(
         modifier =
@@ -91,7 +94,10 @@ fun PanningVideoFeed(
                 .onSizeChanged { containerSize = it }
                 .clipToBounds()
                 .pointerInput(params.maxPan) {
-                    detectDragGestures { change, drag ->
+                    detectDragGestures(
+                        onDragStart = { showPanningPosition = true },
+                        onDragEnd = { showPanningPosition = false },
+                    ) { change, drag ->
                         change.consume()
                         panOffset =
                             Offset(
@@ -124,6 +130,17 @@ fun PanningVideoFeed(
                 rotation = rotation,
             )
         }
+
+        PanningPositionDisplay(
+            modifier =
+                Modifier
+                    .padding(Theme.Paddings.Small)
+                    .align(Alignment.BottomStart),
+            params = params,
+            position = panOffset,
+            display = showPanningPosition,
+        )
+
         if (BuildInfo.IS_DEBUG) {
             FpsCounter(
                 modifier = Modifier.align(Alignment.BottomEnd),
