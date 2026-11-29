@@ -110,6 +110,7 @@ fun App() {
                 }
             }
 
+            navController.AppBackHandler(isMenuVisible, onHideMenu = { isMenuVisible = false })
             ErrorReportDialog()
         }
     }
