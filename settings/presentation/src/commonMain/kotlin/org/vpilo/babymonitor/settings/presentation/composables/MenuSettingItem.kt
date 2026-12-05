@@ -57,7 +57,7 @@ fun <T : Any> MenuSettingItem(
         "MenuSettingItem only supports PrimitiveSetting, but got ${setting::class.simpleName}"
     }
 
-    MenuItem(
+    BaseMenuItem(
         modifier = modifier,
         imageVector = imageVector,
         title = stringResource(checkNotNull(setting.name) { "Name cannot be null when displaying setting ${setting.id}" }),

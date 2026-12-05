@@ -56,6 +56,9 @@ internal actual class VideoCaptureDataSource(
     private var resolution: CameraResolution = CameraResolution.Medium
     private var lowLightBoostEnabled: Boolean = true
 
+    actual val isLowLightBoostEnabled: Boolean
+        get() = lowLightBoostEnabled
+
     private var videoCapture: VideoCapture<EncoderVideoOutput>? = null
 
     private val rendererLock = Any()

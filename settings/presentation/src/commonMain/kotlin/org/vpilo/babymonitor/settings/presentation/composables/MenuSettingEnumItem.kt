@@ -35,7 +35,7 @@ fun <T : Enum<*>> MenuSettingEnumItem(
         )
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
-    MenuItem(
+    BaseMenuItem(
         modifier = modifier,
         imageVector = imageVector,
         title = stringResource(checkNotNull(setting.name) { "Name cannot be null when displaying setting ${setting.id}" }),

@@ -26,7 +26,7 @@ import org.vpilo.babymonitor.presentation.AppPreviewTheme
 import org.vpilo.babymonitor.presentation.Theme
 
 @Composable
-fun MenuItem(
+fun BaseMenuItem(
     modifier: Modifier = Modifier,
     imageVector: ImageVector? = null,
     title: String,
@@ -97,17 +97,17 @@ fun MenuItem(
 
 @Preview
 @Composable
-private fun MenuItemPreview() =
+private fun BaseMenuItemPreview() =
     AppPreviewTheme {
         Column {
-            MenuItem(imageVector = Icons.Default.SwapHoriz, title = "Change Role", description = "Switch between camera and view role")
-            MenuItem(
+            BaseMenuItem(imageVector = Icons.Default.SwapHoriz, title = "Change Role", description = "Switch between camera and view role")
+            BaseMenuItem(
                 imageVector = Icons.Default.Notifications,
                 title = "Enable Notifications",
                 endContent = { ThemedSwitch(checked = true, onCheckedChange = {}) },
             )
-            MenuItem(title = "Device name", bottomContent = { TextField(value = "Baby Bedroom", onValueChange = {}) })
-            MenuItem(
+            BaseMenuItem(title = "Device name", bottomContent = { TextField(value = "Baby Bedroom", onValueChange = {}) })
+            BaseMenuItem(
                 title = "Role",
                 bottomContent = {
                     Row {
@@ -119,7 +119,7 @@ private fun MenuItemPreview() =
                     }
                 },
             )
-            MenuItem(imageVector = Icons.Default.Star, title = "Test")
-            MenuItem(title = "About")
+            BaseMenuItem(imageVector = Icons.Default.Star, title = "Test")
+            BaseMenuItem(title = "About")
         }
     }

@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
 import org.koin.core.module.dsl.viewModelOf
 import org.vpilo.babymonitor.common.BuildInfo
 import org.vpilo.babymonitor.presentation.AppPreviewTheme
-import org.vpilo.babymonitor.settings.presentation.composables.MenuItem
+import org.vpilo.babymonitor.settings.presentation.composables.BaseMenuItem
 import org.vpilo.babymonitor.settings.presentation.composables.MenuSettingItemViewModel
 
 @Composable
@@ -29,14 +29,14 @@ internal fun ColumnScope.DebugMenu() {
     var shouldCrashFromCoroutine by remember { mutableStateOf(false) }
     var shouldCrashMainThread by remember { mutableStateOf(false) }
 
-    MenuItem(
+    BaseMenuItem(
         imageVector = Icons.Default.BugReport,
         title = "Crash from a coroutine",
         onClick = {
             shouldCrashFromCoroutine = true
         },
     )
-    MenuItem(
+    BaseMenuItem(
         imageVector = Icons.Default.BugReport,
         title = "Crash from main thread",
         onClick = {

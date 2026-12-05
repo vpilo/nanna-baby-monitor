@@ -23,6 +23,7 @@ kotlin {
             implementation(project(":presentation"))
             implementation(project(":camera:model"))
             implementation(project(":settings:model"))
+            implementation(project(":settings:presentation"))
 
             implementation(libs.compose.material)
             implementation(libs.jetbrains.lifecycle.runtime.compose)

@@ -28,7 +28,7 @@ import org.vpilo.babymonitor.presentation.Theme
 import org.vpilo.babymonitor.presentation.composables.AppDestination
 import org.vpilo.babymonitor.presentation.composables.AppDestinationMainAction
 import org.vpilo.babymonitor.presentation.composables.ScrollableBox
-import org.vpilo.babymonitor.settings.presentation.composables.MenuItem
+import org.vpilo.babymonitor.settings.presentation.composables.BaseMenuItem
 
 @Composable
 fun MenuScreen(
@@ -108,6 +108,6 @@ private fun MenuScreenContent(
 private fun MenuScreenPreview() =
     AppPreviewTheme {
         MenuScreenContent {
-            MenuItem(imageVector = Icons.AutoMirrored.Filled.ExitToApp, title = "Quit", onClick = {})
+            BaseMenuItem(imageVector = Icons.AutoMirrored.Filled.ExitToApp, title = "Quit", onClick = {})
         }
     }

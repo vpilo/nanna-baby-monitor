@@ -6,6 +6,8 @@ import org.vpilo.babymonitor.model.OpaqueVideoStream
 internal expect class VideoCaptureDataSource() {
     val videoStream: OpaqueVideoStream
 
+    val isLowLightBoostEnabled: Boolean
+
     fun setResolution(resolution: CameraResolution)
 
     fun setLowLightBoostEnabled(enabled: Boolean)
