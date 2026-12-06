@@ -11,6 +11,7 @@ import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraSelector.DEFAULT_BACK_CAMERA
 import androidx.camera.core.CameraSelector.DEFAULT_FRONT_CAMERA
+import androidx.camera.core.CameraSelector.LENS_FACING_BACK
 import androidx.camera.core.CameraSelector.LENS_FACING_FRONT
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.SessionConfig
@@ -217,11 +218,7 @@ internal actual class VideoCaptureDataSource(
                     .first
         Logger.i(TAG) { "Selected FPS range: $fpsRange" }
 
-        val sessionConfig =
-            SessionConfig(
-                useCases = listOf(videoCapture),
-                frameRateRange = fpsRange,
-            )
+        val sessionConfig = SessionConfig(useCases = listOf(videoCapture), frameRateRange = fpsRange)
 
         camera = null
         camera =
@@ -237,9 +234,20 @@ internal actual class VideoCaptureDataSource(
 
         this.videoCapture = videoCapture
 
-        val sensorResolution = videoCapture.resolutionInfo?.resolution ?: resolution.toSize()
+        val resolutionInfo = videoCapture.resolutionInfo
+        val sensorResolution = resolutionInfo?.resolution ?: resolution.toSize()
         swapIfLandscape(sensorResolution).let { size ->
-            Logger.d(TAG) { "Camera bound, sensor=$sensorRotationDegrees° sensorResolution=$sensorResolution content=$size" }
+            Logger.d(TAG) {
+                val lensFacing =
+                    when (val facing = cameraInfo.lensFacing) {
+                        LENS_FACING_BACK -> "rear"
+                        LENS_FACING_FRONT -> "front"
+                        else -> "unknown ($facing)"
+                    }
+                val cameraXRotation = resolutionInfo?.rotationDegrees?.let { "$it°" } ?: "unavailable"
+                "Camera bound, lens=$lensFacing sensor=$sensorRotationDegrees° targetRotation=$targetRotationDegrees° " +
+                    "cameraXRotation=$cameraXRotation sensorResolution=$sensorResolution content=$size"
+            }
             mutableVideoStream.setFrameSize(size.width, size.height)
         }
 
