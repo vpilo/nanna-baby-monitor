@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.SurfaceRequest
 import androidx.camera.core.impl.ConstantObservable
+import androidx.camera.core.impl.MutableStateObservable
 import androidx.camera.core.impl.Observable
 import androidx.camera.video.MediaSpec
 import androidx.camera.video.Quality
@@ -48,8 +49,9 @@ internal class EncoderVideoOutput(
     private val sourceStreamRequiredObservable: Observable<Boolean> =
         ConstantObservable.withValue(true)
 
+    // CameraX removes this observer on session stop, so any queued notification must be skipped.
     private val streamInfoObservable: Observable<StreamInfo> =
-        ConstantObservable.withValue(StreamInfoAccess.activeWith(0))
+        MutableStateObservable.withInitialState(StreamInfoAccess.activeWith(0))
 
     override fun onSurfaceRequested(request: SurfaceRequest) {
         Logger.d(TAG) { "Got a surface request" }
