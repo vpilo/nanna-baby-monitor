@@ -40,8 +40,6 @@ jobs:
         include:
           - platform: linux-x86_64
             runner: ubuntu-26.04
-          - platform: linux-arm64
-            runner: ubuntu-26.04-arm
     uses: ./.github/workflows/build-desktop.yml
     with:
       platform: ${{ matrix.platform }}
