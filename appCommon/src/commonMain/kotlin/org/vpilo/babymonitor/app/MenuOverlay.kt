@@ -20,7 +20,6 @@ internal fun MenuOverlay(
     visible: Boolean,
     onHide: () -> Unit,
     onNavigateTo: (route: Route, popUpTo: Route?) -> Unit,
-    onNavigateToRoot: () -> Unit,
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val ltrFactor = if (layoutDirection == LayoutDirection.Ltr) -1 else +1
@@ -38,10 +37,6 @@ internal fun MenuOverlay(
                 onNavigateTo = { route, popUpTo ->
                     onHide()
                     onNavigateTo(route, popUpTo)
-                },
-                onNavigateToRoot = {
-                    onHide()
-                    onNavigateToRoot()
                 },
             )
         }

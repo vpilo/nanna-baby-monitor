@@ -12,6 +12,7 @@ import org.vpilo.babymonitor.app.client.home.ClientHomeScreenViewModel
 import org.vpilo.babymonitor.app.client.pairing.ClientPairingScreenViewModel
 import org.vpilo.babymonitor.app.menu.MenuScreenViewModel
 import org.vpilo.babymonitor.app.onboarding.OnboardingScreenViewModel
+import org.vpilo.babymonitor.app.rolereset.RoleResetScreenViewModel
 import org.vpilo.babymonitor.app.server.home.ServerHomeScreenViewModel
 import org.vpilo.babymonitor.app.server.paireddevices.PairedDevicesScreenViewModel
 import org.vpilo.babymonitor.app.server.pairing.ServerPairingScreenViewModel
@@ -30,6 +31,7 @@ val appSharedKoinModules =
 
             viewModelOf(::OnboardingScreenViewModel)
             viewModelOf(::AppRoleChoiceScreenViewModel)
+            viewModelOf(::RoleResetScreenViewModel)
             viewModelOf(::ServerHomeScreenViewModel)
             viewModelOf(::ServerPairingScreenViewModel)
             viewModelOf(::PairedDevicesScreenViewModel)

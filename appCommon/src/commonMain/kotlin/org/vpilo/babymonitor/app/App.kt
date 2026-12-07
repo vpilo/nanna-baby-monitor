@@ -29,6 +29,7 @@ import org.vpilo.babymonitor.app.client.pairing.ClientPairingScreen
 import org.vpilo.babymonitor.app.navigation.Route
 import org.vpilo.babymonitor.app.onboarding.OnboardingScreen
 import org.vpilo.babymonitor.app.permissioncheck.AppPermissionCheckScreen
+import org.vpilo.babymonitor.app.rolereset.RoleResetScreen
 import org.vpilo.babymonitor.app.server.home.ServerHomeScreen
 import org.vpilo.babymonitor.app.server.paireddevices.PairedDevicesScreen
 import org.vpilo.babymonitor.app.server.pairing.ServerPairingScreen
@@ -83,7 +84,6 @@ fun App() {
                     visible = isMenuVisible,
                     onHide = { isMenuVisible = false },
                     onNavigateTo = ::navigateTo,
-                    onNavigateToRoot = ::navigateToRoot,
                 )
             },
         ) {
@@ -163,6 +163,14 @@ private fun NavGraphBuilder.navigationRoutes(
                         onNavigateToRoot()
                     }
                 }
+            },
+        )
+    }
+
+    composable<Route.RoleReset> {
+        RoleResetScreen(
+            onCompleted = {
+                onNavigateToRoot()
             },
         )
     }

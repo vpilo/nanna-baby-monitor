@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -34,6 +35,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.vpilo.babymonitor.model.AppRole
 import org.vpilo.babymonitor.presentation.AppPreviewTheme
 import org.vpilo.babymonitor.presentation.Theme
+import org.vpilo.babymonitor.presentation.composables.LoadingIcon
 import org.vpilo.babymonitor.presentation.composables.ScrollableBox
 
 @Composable
@@ -42,8 +44,7 @@ fun AppRoleChoiceScreen(
     onRoleChosen: (role: AppRole) -> Unit,
     viewModel: AppRoleChoiceScreenViewModel = koinViewModel(),
 ) {
-    // Keep the VM subscribed.
-    viewModel.stateFlow.collectAsStateWithLifecycle()
+    val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel.effectsFlow) {
         viewModel.effectsFlow.collect { effect ->
@@ -55,6 +56,7 @@ fun AppRoleChoiceScreen(
 
     AppRoleChoiceScreenContent(
         modifier = modifier.fillMaxSize(),
+        disabledRole = state.disabledRole,
         onRoleChosen = {
             viewModel.send(AppRoleChoiceScreenAction.RoleChosen(it))
         },
@@ -64,6 +66,7 @@ fun AppRoleChoiceScreen(
 @Composable
 private fun AppRoleChoiceScreenContent(
     modifier: Modifier = Modifier,
+    disabledRole: AppRole?,
     onRoleChosen: (role: AppRole) -> Unit,
 ) {
     ScrollableBox(modifier = modifier) {
@@ -99,6 +102,7 @@ private fun AppRoleChoiceScreenContent(
 
             Button(
                 onClick = { onRoleChosen(AppRole.SERVER) },
+                enabled = disabledRole != AppRole.SERVER,
             ) {
                 Image(
                     modifier = Modifier.size(Theme.Sizes.IconLarge),
@@ -112,6 +116,9 @@ private fun AppRoleChoiceScreenContent(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimary,
                 )
+                if (disabledRole == AppRole.SERVER) {
+                    LoadingIcon()
+                }
             }
 
             Text(
@@ -122,6 +129,7 @@ private fun AppRoleChoiceScreenContent(
 
             Button(
                 onClick = { onRoleChosen(AppRole.CLIENT) },
+                enabled = disabledRole != AppRole.CLIENT,
             ) {
                 Image(
                     modifier = Modifier.size(Theme.Sizes.IconLarge),
@@ -135,6 +143,9 @@ private fun AppRoleChoiceScreenContent(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimary,
                 )
+                if (disabledRole == AppRole.CLIENT) {
+                    LoadingIcon()
+                }
             }
         }
     }
@@ -147,6 +158,7 @@ private fun AppRoleChoiceScreenPreview() =
         Column {
             AppRoleChoiceScreenContent(
                 modifier = Modifier.fillMaxSize(),
+                disabledRole = null,
                 onRoleChosen = {},
             )
         }
@@ -159,6 +171,20 @@ private fun AppRoleChoiceScreenDarkPreview() =
         Column {
             AppRoleChoiceScreenContent(
                 modifier = Modifier.fillMaxSize(),
+                disabledRole = null,
+                onRoleChosen = {},
+            )
+        }
+    }
+
+@Preview
+@Composable
+private fun AppRoleChoiceScreenDisabledServerPreview() =
+    AppPreviewTheme {
+        Column {
+            AppRoleChoiceScreenContent(
+                modifier = Modifier.fillMaxSize(),
+                disabledRole = AppRole.SERVER,
                 onRoleChosen = {},
             )
         }

@@ -55,7 +55,6 @@ fun ColumnScope.AppMenuContents(
     currentRole: AppRole,
     showDisconnect: Boolean,
     onNavigateTo: (Route, popUpTo: Route?) -> Unit,
-    onNavigateToRoot: () -> Unit,
     onSendErrorReport: () -> Unit,
     onDisconnect: () -> Unit,
 ) {
@@ -129,7 +128,7 @@ fun ColumnScope.AppMenuContents(
         imageVector = Icons.Default.SwapHoriz,
         title = stringResource(Res.string.menu_change_role_title),
         description = stringResource(Res.string.menu_change_role_description),
-        onClick = onNavigateToRoot,
+        onClick = { onNavigateTo(Route.RoleReset, null) },
     )
 
     MenuDivider()
@@ -164,7 +163,6 @@ private fun AppMenuContentsServerPreview() =
                 currentRole = AppRole.SERVER,
                 showDisconnect = true,
                 onNavigateTo = { _, _ -> },
-                onNavigateToRoot = {},
                 onSendErrorReport = {},
                 onDisconnect = {},
             )
@@ -184,7 +182,6 @@ private fun AppMenuContentsClientPreview() =
                 currentRole = AppRole.CLIENT,
                 showDisconnect = true,
                 onNavigateTo = { _, _ -> },
-                onNavigateToRoot = {},
                 onSendErrorReport = {},
                 onDisconnect = {},
             )

@@ -36,7 +36,6 @@ fun MenuScreen(
     viewModel: MenuScreenViewModel,
     onBackClicked: () -> Unit = {},
     onNavigateTo: (route: Route, popUpTo: Route?) -> Unit = { _, _ -> },
-    onNavigateToRoot: () -> Unit = {},
 ) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
@@ -59,7 +58,6 @@ fun MenuScreen(
                 AppMenuContents(
                     currentRole = state.currentRole,
                     showDisconnect = state.isConnected,
-                    onNavigateToRoot = onNavigateToRoot,
                     onNavigateTo = onNavigateTo,
                     onSendErrorReport = { viewModel.send(MenuScreenAction.SendErrorReport) },
                     onDisconnect = { viewModel.send(MenuScreenAction.Disconnect) },

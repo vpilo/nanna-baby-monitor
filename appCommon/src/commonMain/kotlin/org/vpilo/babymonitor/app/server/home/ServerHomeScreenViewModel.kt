@@ -1,16 +1,14 @@
 package org.vpilo.babymonitor.app.server.home
 
 import androidx.compose.runtime.Stable
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEmpty
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.vpilo.babymonitor.app.settings.LastCaptureMode
 import org.vpilo.babymonitor.camera.model.VideoCaptureRepository
-import org.vpilo.babymonitor.common.Logger
 import org.vpilo.babymonitor.model.Device
 import org.vpilo.babymonitor.model.OpaqueVideoStream
 import org.vpilo.babymonitor.model.repository.DeviceId
@@ -23,6 +21,7 @@ import org.vpilo.babymonitor.settings.model.Setting
 import org.vpilo.babymonitor.settings.model.repository.SettingsRepository
 import org.vpilo.babymonitor.settings.model.settings.DeviceId
 import org.vpilo.babymonitor.settings.model.settings.DeviceName
+import kotlin.coroutines.CoroutineContext
 
 @Stable
 class ServerHomeScreenViewModel(
@@ -32,6 +31,7 @@ class ServerHomeScreenViewModel(
     private val relayConfigurationRepository: RelayConfigurationRepository,
     deviceStateRepository: DeviceStateRepository,
     videoCaptureRepository: VideoCaptureRepository,
+    private val appCoroutineContext: CoroutineContext,
 ) : AppViewModel<ServerHomeScreenAction, ServerHomeScreenState, ServerHomeScreenEffect>(
         TAG = "ServerHomeScreenViewModel",
         initialState = ServerHomeScreenState(),
@@ -85,7 +85,7 @@ class ServerHomeScreenViewModel(
     }
 
     override fun onCleared() {
-        runBlocking {
+        CoroutineScope(appCoroutineContext).launch {
             discoveryServer.unregister()
             server.stop()
         }

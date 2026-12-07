@@ -64,6 +64,7 @@ class ServerHomeScreenViewModelTest {
                                         override val isActive = flowOf(false)
                                     }
                             },
+                        appCoroutineContext = StandardTestDispatcher(testScheduler),
                     )
                 store.put("server-home", viewModel)
                 runCurrent()
@@ -81,6 +82,7 @@ class ServerHomeScreenViewModelTest {
                 assertSame(originalServer, server.instance)
 
                 store.clear()
+                runCurrent()
                 assertNull(discovery.device)
                 assertNull(server.instance)
             } finally {

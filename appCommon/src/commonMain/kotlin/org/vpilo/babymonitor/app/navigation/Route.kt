@@ -10,6 +10,9 @@ sealed interface Route {
     data object Onboarding : Route
 
     @Serializable
+    data object RoleReset : Route
+
+    @Serializable
     data object AppRoleChooser : Route
 
     @Serializable

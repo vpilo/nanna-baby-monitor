@@ -11,6 +11,7 @@ import org.vpilo.babymonitor.network.model.usecase.GetPairedServersFlowUseCase
 import org.vpilo.babymonitor.network.model.usecase.GetVisibleServersFlowUseCase
 import org.vpilo.babymonitor.network.model.usecase.IsConnectionAvailableFlowUseCase
 import org.vpilo.babymonitor.network.model.usecase.IsSessionActiveFlowUseCase
+import org.vpilo.babymonitor.network.model.usecase.ResetCurrentRoleUseCase
 import org.vpilo.babymonitor.network.model.usecase.UnpairDeviceUseCase
 import org.vpilo.babymonitor.network.model.usecase.UpdateServerNamesUseCase
 
@@ -26,4 +27,5 @@ val networkModelKoinModule: Module =
         factoryOf(::UpdateServerNamesUseCase)
         factoryOf(::UnpairDeviceUseCase)
         factoryOf(::IsSessionActiveFlowUseCase)
+        factoryOf(::ResetCurrentRoleUseCase)
     }
