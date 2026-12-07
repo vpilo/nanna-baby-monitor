@@ -1,6 +1,5 @@
-Aggiunta finestra di dialogo "App già in esecuzione" su desktop.
-La telecamera torna online dopo un cambio di rete.
-Commutazione automatica alla fotocamera frontale se quella posteriore non è disponibile.
-Migliorata l'affidabilità di connessione e riconnessione nell'app monitor.
-Aggiunta opzione di uscita audio su Android (grazie fatpus!)
-Corretto il problema della notifica che restava attiva dopo una disconnessione.
+Ripristinata una versione precedente della libreria della fotocamera a causa dell'instabilità dell'ultimo aggiornamento.
+Forse corretto un problema di rotazione errata della fotocamera.
+L'apertura del menu non interrompe più il flusso video.
+Mostrata la posizione attuale durante lo spostamento dell'immagine della fotocamera.
+Migliorata la gestione del tasto e del gesto Indietro.

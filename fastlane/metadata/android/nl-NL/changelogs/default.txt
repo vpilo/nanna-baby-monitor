@@ -1,6 +1,5 @@
-"App draait al"-dialoog toegevoegd op desktop.
-De camera is na een netwerkverandering weer online.
-Automatische terugval op de frontcamera als de achtercamera niet beschikbaar is.
-Betrouwbaarder verbinden en opnieuw verbinden in de monitor-app.
-Audio-uitgangsoptie toegevoegd op Android (bedankt fatpus!)
-Notificatie die na verbreking van de verbinding bleef staan, verholpen.
+Teruggezet naar een oudere versie van de camerasoftware vanwege instabiliteit van de laatste update.
+Mogelijk een probleem met verkeerde camerarotatie verholpen.
+Het openen van het menu onderbreekt de videostream niet meer.
+Huidige positie wordt getoond tijdens het verschuiven van het camerabeeld.
+Verbeterde afhandeling van de terugknop en het teruggebaar.

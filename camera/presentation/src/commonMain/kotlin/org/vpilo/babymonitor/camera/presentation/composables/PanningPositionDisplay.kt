@@ -4,20 +4,18 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import org.vpilo.babymonitor.presentation.AppPreviewTheme
 import org.vpilo.babymonitor.presentation.Theme
@@ -41,32 +39,32 @@ internal fun PanningPositionDisplay(
     val canvasSizeDp = with(LocalDensity.current) { canvasSize.toDpSize() }
     val offset = (params.maxPan - position) * scale
 
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val haloColor = MaterialTheme.colorScheme.primaryContainer
-    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val baseColor = MaterialTheme.colorScheme.outline.copy(alpha = .4f)
+    val haloColor = MaterialTheme.colorScheme.surface.copy(alpha = .7f)
+    val locatorColor = MaterialTheme.colorScheme.primary
     AnimatedVisibility(
-        modifier = modifier,
+        modifier = modifier.size(canvasSizeDp),
         visible = LocalInspectionMode.current || display,
         enter = fadeIn(),
         exit = fadeOut(),
     ) {
-        Canvas(modifier = Modifier.size(canvasSizeDp)) {
+        Canvas(Modifier.fillMaxSize()) {
             drawRect(
                 color = haloColor,
                 size = canvasSize,
-                style = Stroke(width = Theme.Borders.Thicker.toPx()),
+                style = Stroke(width = Theme.Borders.Thick.toPx()),
             )
             drawRect(
-                color = primaryColor,
+                color = baseColor,
                 size = canvasSize,
                 style = Stroke(width = Theme.Borders.Thin.toPx()),
             )
 
             drawRect(
-                color = secondaryColor,
+                color = locatorColor,
                 topLeft = offset,
                 size = containerSize,
-                style = Stroke(width = Theme.Borders.Thicker.toPx()),
+                style = Stroke(width = Theme.Borders.Thick.toPx()),
             )
         }
     }
@@ -84,9 +82,11 @@ private fun PanningPositionDisplayLandscapeRightPreview() =
                 rotation = 0,
             )
         PanningPositionDisplay(
+            modifier = Modifier.fillMaxSize(),
             position = -params.maxPan,
             params = params,
             display = true,
+            scale = 1f,
         )
     }
 
@@ -102,9 +102,11 @@ private fun PanningPositionDisplayLandscapeLeftPreview() =
                 rotation = 0,
             )
         PanningPositionDisplay(
+            modifier = Modifier.fillMaxSize(),
             position = params.maxPan,
             params = params,
             display = true,
+            scale = 1f,
         )
     }
 
@@ -123,6 +125,7 @@ private fun PanningPositionDisplayPortraitBottomPreview() =
             position = -params.maxPan,
             params = params,
             display = true,
+            scale = 1f,
         )
     }
 
@@ -141,5 +144,6 @@ private fun PanningPositionDisplayPortraitCenterPreview() =
             position = Offset.Zero,
             params = params,
             display = true,
+            scale = 1f,
         )
     }

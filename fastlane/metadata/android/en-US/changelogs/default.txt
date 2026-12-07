@@ -1,6 +1,5 @@
-Add an "app already running" dialog on desktop.
-Ensure the camera comes back online after a network change.
-Automatically fall back to front camera if back camera is unavailable.
-Improve reliability of connecting and reconnecting on monitor app.
-Add audio output route option on Android (thanks fatpus!)
-Fix notification persisting on disconnection
+Restored older camera library due to instability of latest update.
+Possibly fixed an incorrect camera rotation issue.
+Opening the menu now doesn't interrupt the video stream.
+Show current position while panning the camera feed.
+Improved handling of back button and gesture.
