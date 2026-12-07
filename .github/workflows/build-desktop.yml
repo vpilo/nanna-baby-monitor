@@ -44,7 +44,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: desktop-${{ inputs.release && 'release' || 'debug' }}-${{ inputs.platform }}
+          name: jar-${{ inputs.release && 'release' || 'debug' }}-${{ inputs.platform }}
           path: |
             appDesktop/build/compose/jars/*.jar
           if-no-files-found: error
@@ -109,7 +109,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ inputs.release && startsWith(inputs.platform, 'macosx-') }}
         with:
-          name: macos-release-${{ inputs.platform }}
+          name: dmg-release-${{ inputs.platform }}
           path: |
             appDesktop/build/macos/*.dmg
           if-no-files-found: error
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ inputs.release && startsWith(inputs.platform, 'windows-') }}
         with:
-          name: windows-release-${{ inputs.platform }}
+          name: exe-release-${{ inputs.platform }}
           path: |
             appDesktop/build/windows/*.zip
           if-no-files-found: error
