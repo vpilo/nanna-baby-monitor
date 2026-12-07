@@ -1,6 +1,7 @@
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ['*']
 
@@ -38,6 +39,10 @@ jobs:
             runner: ubuntu-26.04
           - platform: linux-arm64
             runner: ubuntu-26.04-arm
+          - platform: windows-x86_64
+            runner: windows-2025
+          - platform: macosx-arm64
+            runner: macos-15
     uses: ./.github/workflows/build-desktop.yml
     with:
       platform: ${{ matrix.platform }}
@@ -47,6 +52,7 @@ jobs:
   publish:
     name: GitHub release
     needs: [android, desktop]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-26.04
     # Manual approval to review the run summary (assets and notes) first.
     environment: release
