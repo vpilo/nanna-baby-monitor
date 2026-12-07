@@ -38,7 +38,7 @@ compose.desktop {
 
         val appVersion = gitVersion.info.get()
         nativeDistributions {
-            targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage, TargetFormat.Exe)
+            targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage, TargetFormat.Exe, TargetFormat.Dmg)
             modules("java.instrument", "java.management", "java.naming", "jdk.jfr", "jdk.unsupported")
 
             packageName = "org.vpilo.babymonitor"
@@ -62,6 +62,23 @@ compose.desktop {
                 perUserInstall = true
                 exePackageVersion = appVersion.versionCore
                 upgradeUuid = "cba25604-c6e8-4d3b-95ef-a5f535788623"
+            }
+
+            macOS {
+                iconFile.set(project.file("icons/icon.icns"))
+                bundleID = "org.vpilo.babymonitor"
+                dockName = "Nanna Baby Monitor"
+                appCategory = "public.app-category.video"
+                dmgPackageVersion = appVersion.versionCore
+                infoPlist {
+                    extraKeysRawXml =
+                        """
+                        <key>NSCameraUsageDescription</key>
+                        <string>The camera is streamed to the paired monitor devices.</string>
+                        <key>NSMicrophoneUsageDescription</key>
+                        <string>The microphone is streamed to the paired monitor devices.</string>
+                        """.trimIndent()
+                }
             }
         }
     }

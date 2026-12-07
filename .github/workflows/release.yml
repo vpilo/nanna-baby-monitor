@@ -38,6 +38,10 @@ jobs:
             runner: ubuntu-26.04
           - platform: linux-arm64
             runner: ubuntu-26.04-arm
+          - platform: windows-x86_64
+            runner: windows-2025
+          - platform: macosx-arm64
+            runner: macos-15
     uses: ./.github/workflows/build-desktop.yml
     with:
       platform: ${{ matrix.platform }}
