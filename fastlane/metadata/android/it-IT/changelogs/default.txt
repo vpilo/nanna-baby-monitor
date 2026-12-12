@@ -1,5 +1,2 @@
-Ripristinata una versione precedente della libreria della fotocamera a causa dell'instabilità dell'ultimo aggiornamento.
-Forse corretto un problema di rotazione errata della fotocamera.
-L'apertura del menu non interrompe più il flusso video.
-Mostrata la posizione attuale durante lo spostamento dell'immagine della fotocamera.
-Migliorata la gestione del tasto e del gesto Indietro.
+L'app ora funziona anche su macOS e Windows.
+Aggiunto supporto a dispositivi senza fotocamera per solo guardare.
