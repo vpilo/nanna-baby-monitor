@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <string name="setting_camera_resolution_title">Risoluzione della telecamera</string>
-    <string name="setting_camera_resolution_description">Scegli quanto deve essere alta la risoluzione dello streaming.</string>
+    <string name="setting_camera_resolution_description">Scegli quanto deve essere alta la risoluzione dello streaming. Il tuo dispositivo potrebbe non supportare tutti i livelli di qualità.</string>
     <string name="setting_camera_resolution_low">Bassa (480p, 10fps)</string>
     <string name="setting_camera_resolution_medium">Media (720p, 20fps)</string>
     <string name="setting_camera_resolution_high">Alta (1080p, 30fps)</string>

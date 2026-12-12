@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <string name="setting_camera_resolution_title">Cameraresolutie</string>
-    <string name="setting_camera_resolution_description">Kies hoe hoog de resolutie van de stream moet zijn.</string>
+    <string name="setting_camera_resolution_description">Kies hoe hoog de resolutie van de stream moet zijn. Je apparaat ondersteunt mogelijk niet alle kwaliteitsniveaus.</string>
     <string name="setting_camera_resolution_low">Laag (480p, 10fps)</string>
     <string name="setting_camera_resolution_medium">Gemiddeld (720p, 20fps)</string>
     <string name="setting_camera_resolution_high">Hoog (1080p, 30fps)</string>

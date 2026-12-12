@@ -16,8 +16,6 @@ import androidx.camera.core.CameraSelector.LENS_FACING_FRONT
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.SessionConfig
 import androidx.camera.core.SurfaceOrientedMeteringPointFactory
-import androidx.camera.core.resolutionselector.ResolutionSelector
-import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.VideoCapture
 import androidx.lifecycle.LifecycleOwner
@@ -85,16 +83,6 @@ internal actual class VideoCaptureDataSource(
                 }
                 field
             }
-
-    private val resolutionSelector: ResolutionSelector
-        get() {
-            val size = resolution.toSize()
-            return ResolutionSelector
-                .Builder()
-                .setResolutionStrategy(
-                    ResolutionStrategy(size, ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER),
-                ).build()
-        }
 
     private var orientationListener: OrientationEventListener? = null
 
@@ -191,7 +179,6 @@ internal actual class VideoCaptureDataSource(
             @SuppressLint("RestrictedApi")
             VideoCapture
                 .Builder(EncoderVideoOutput(resolution, renderer, mainExecutor))
-                .setResolutionSelector(resolutionSelector)
                 .setTargetRotation(sensorTargetRotation)
                 .build()
 

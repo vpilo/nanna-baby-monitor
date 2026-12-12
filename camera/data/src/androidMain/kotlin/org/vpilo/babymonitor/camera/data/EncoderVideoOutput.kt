@@ -6,6 +6,7 @@ import androidx.camera.core.SurfaceRequest
 import androidx.camera.core.impl.ConstantObservable
 import androidx.camera.core.impl.MutableStateObservable
 import androidx.camera.core.impl.Observable
+import androidx.camera.video.FallbackStrategy
 import androidx.camera.video.MediaSpec
 import androidx.camera.video.Quality
 import androidx.camera.video.QualitySelector
@@ -25,6 +26,13 @@ internal class EncoderVideoOutput(
     private val renderer: CameraGlRenderer,
     private val executor: Executor,
 ) : VideoOutput {
+    private val quality: Quality =
+        when (cameraResolution) {
+            CameraResolution.Low -> Quality.SD
+            CameraResolution.Medium -> Quality.HD
+            CameraResolution.High -> Quality.FHD
+        }
+
     private val mediaSpecObservable: Observable<MediaSpec> =
         ConstantObservable.withValue(
             MediaSpec
@@ -33,13 +41,7 @@ internal class EncoderVideoOutput(
                     VideoSpec
                         .builder()
                         .setQualitySelector(
-                            QualitySelector.from(
-                                when (cameraResolution) {
-                                    CameraResolution.Low -> Quality.SD
-                                    CameraResolution.Medium -> Quality.HD
-                                    CameraResolution.High -> Quality.FHD
-                                },
-                            ),
+                            QualitySelector.from(quality, FallbackStrategy.lowerQualityOrHigherThan(quality)),
                         ).build(),
                 ).build(),
         )
