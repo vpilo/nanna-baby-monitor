@@ -32,7 +32,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.measureTime
 
 internal actual class VideoCaptureDataSource(
-    webcamGetter: () -> Webcam,
+    webcamGetter: () -> Webcam?,
     coroutineContext: CoroutineContext,
 ) {
     actual constructor() : this({ Webcam.getDefault() }, Dispatchers.Default)
@@ -40,7 +40,7 @@ internal actual class VideoCaptureDataSource(
     private val coroutineScope = CoroutineScope(coroutineContext)
     private var videoCaptureJob: Job? = null
     private var resolution: CameraResolution = CameraResolution.Medium
-    private val webcam: Webcam = webcamGetter()
+    private val webcam: Webcam? = webcamGetter()
     private val brightnessController = AutoBrightnessController()
     private var frameCounter = 0
     private var currentGain: Float = 1f
@@ -58,6 +58,7 @@ internal actual class VideoCaptureDataSource(
     }
 
     private fun start() {
+        checkNotNull(webcam) { "Attempted to start video streaming with no camera detected." }
         if (videoCaptureJob?.isActive == true) {
             Logger.w(TAG) { "Camera is already running, ignoring start request." }
             return
@@ -174,6 +175,7 @@ internal actual class VideoCaptureDataSource(
     }
 
     private suspend fun frameLoop() {
+        checkNotNull(webcam) { "Attempted to start video streaming with no camera detected." }
         val maxFrameTime =
             (
                 1000L /

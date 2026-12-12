@@ -8,9 +8,6 @@ import android.view.OrientationEventListener
 import android.view.Surface
 import androidx.annotation.MainThread
 import androidx.camera.core.Camera
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.CameraSelector.DEFAULT_BACK_CAMERA
-import androidx.camera.core.CameraSelector.DEFAULT_FRONT_CAMERA
 import androidx.camera.core.CameraSelector.LENS_FACING_BACK
 import androidx.camera.core.CameraSelector.LENS_FACING_FRONT
 import androidx.camera.core.FocusMeteringAction
@@ -140,22 +137,6 @@ internal actual class VideoCaptureDataSource(
             )
         }
     }
-
-    private fun ProcessCameraProvider.detectCameraSelector(): CameraSelector? =
-        when {
-            hasCamera(DEFAULT_BACK_CAMERA) -> {
-                DEFAULT_BACK_CAMERA
-            }
-
-            hasCamera(DEFAULT_FRONT_CAMERA) -> {
-                DEFAULT_FRONT_CAMERA
-            }
-
-            else -> {
-                Logger.e(TAG) { "No rear or front camera available" }
-                null
-            }
-        }
 
     @MainThread
     private fun bind(

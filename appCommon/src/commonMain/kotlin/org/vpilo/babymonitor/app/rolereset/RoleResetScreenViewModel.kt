@@ -5,6 +5,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.common.Logger
+import org.vpilo.babymonitor.model.AppRole
 import org.vpilo.babymonitor.model.repository.AppRoleRepository
 import org.vpilo.babymonitor.model.viewmodel.AppViewModel
 import org.vpilo.babymonitor.network.model.usecase.ResetCurrentRoleUseCase
@@ -22,6 +23,8 @@ class RoleResetScreenViewModel(
     override fun SubscriptionScope.onSubscribed() {
         vmScope.launch {
             val role = appRoleRepository.appRole.first()
+            appRoleRepository.chooseRole(AppRole.UNDECIDED)
+
             CoroutineScope(appCoroutineContext).launch {
                 resetCurrentRoleUseCase(role)
                 Logger.d(TAG) { "Stopped role $role" }

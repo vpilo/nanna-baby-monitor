@@ -27,10 +27,10 @@ import kotlin.time.measureTime
 @Stable
 actual class CameraQrScannerViewModel internal constructor(
     coroutineContext: CoroutineContext,
-    webcamGetter: () -> Webcam,
-) : AppViewModel<Unit, Unit, CameraQrScannerEffect>(
+    webcamGetter: () -> Webcam?,
+) : AppViewModel<Unit, CameraQrScannerState, CameraQrScannerEffect>(
         TAG = "CameraQrScannerViewModel",
-        initialState = Unit,
+        initialState = CameraQrScannerState(),
     ) {
     actual constructor(
         coroutineContext: CoroutineContext,
@@ -48,6 +48,8 @@ actual class CameraQrScannerViewModel internal constructor(
 
     private var cameraJob: Job? = null
 
+    private val webcam: Webcam? = webcamGetter()
+
     override fun SubscriptionScope.onSubscribed() {
         qrReader.scannedDataFlow.subscribe {
             it ?: return@subscribe
@@ -57,15 +59,18 @@ actual class CameraQrScannerViewModel internal constructor(
         cameraJob?.cancel()
         cameraJob =
             scope.launch {
-                bindToCamera()
+                if (webcam == null) {
+                    state.copy(isCameraAvailable = false).update()
+                    CameraQrScannerEffect.CameraError.sendEffect()
+                } else {
+                    bindToCamera()
+                }
             }
     }
 
     override suspend fun onUnsubscribed() {
         close()
     }
-
-    private val webcam: Webcam = webcamGetter()
 
     private val mediumResolutions =
         arrayOf<Dimension>(
@@ -76,6 +81,8 @@ actual class CameraQrScannerViewModel internal constructor(
         )
 
     private suspend fun bindToCamera() {
+        checkNotNull(webcam) { "Attempted to bind to camera when no cameras were found!" }
+
         @Suppress("SpreadOperator")
         webcam.setCustomViewSizes(*mediumResolutions)
         for (size in mediumResolutions) {
@@ -113,6 +120,8 @@ actual class CameraQrScannerViewModel internal constructor(
     }
 
     private suspend fun frameLoop() {
+        checkNotNull(webcam) { "Attempted to bind to camera when no cameras were found!" }
+
         // 20fps
         val maxFrameTime = (1000L / 20L).milliseconds
 
@@ -145,8 +154,8 @@ actual class CameraQrScannerViewModel internal constructor(
 
     private fun close() {
         webcam
-            .close()
-            .also {
+            ?.close()
+            ?.also {
                 Logger.w(TAG) { "Camera closed: $it" }
             }
         _frames.value = null

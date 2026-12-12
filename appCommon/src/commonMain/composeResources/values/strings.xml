@@ -19,6 +19,7 @@
     <string name="app_role_choice_prompt">What will this device do?</string>
     <string name="app_role_choice_alternative">or</string>
     <string name="app_role_monitor">Watch what another device is recording</string>
+    <string name="app_role_no_camera">No camera detected: you can't record from this device!</string>
 
     <string name="menu_disconnect_title">Disconnect</string>
     <string name="menu_disconnect_description">Disconnect from the recording device.</string>

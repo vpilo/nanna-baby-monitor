@@ -15,6 +15,7 @@
     <string name="app_role_choice_prompt">Wat gaat dit apparaat doen?</string>
     <string name="app_role_choice_alternative">of</string>
     <string name="app_role_monitor">Bekijken wat een ander apparaat opneemt</string>
+    <string name="app_role_no_camera">Geen camera gevonden: je mag niet opnemen van dit apparaat!</string>
 
     <string name="menu_disconnect_title">Verbinding verbreken</string>
     <string name="menu_disconnect_description">Verbreek de verbinding met het opnemende apparaat.</string>

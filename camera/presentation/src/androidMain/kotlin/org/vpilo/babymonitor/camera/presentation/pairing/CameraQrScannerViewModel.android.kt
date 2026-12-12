@@ -29,9 +29,9 @@ import kotlin.coroutines.CoroutineContext
 @Stable
 actual class CameraQrScannerViewModel actual constructor(
     private val coroutineContext: CoroutineContext,
-) : AppViewModel<Unit, Unit, CameraQrScannerEffect>(
+) : AppViewModel<Unit, CameraQrScannerState, CameraQrScannerEffect>(
         TAG = "CameraQrScannerViewModel",
-        initialState = Unit,
+        initialState = CameraQrScannerState(),
     ) {
     private val qrReader = QrReader()
 
@@ -123,6 +123,7 @@ actual class CameraQrScannerViewModel actual constructor(
 
                 else -> {
                     Logger.w(TAG) { "No rear or front camera available" }
+                    state.copy(isCameraAvailable = false).update()
                     CameraQrScannerEffect.CameraError.sendEffect()
                     return
                 }
