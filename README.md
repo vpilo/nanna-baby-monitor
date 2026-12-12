@@ -37,7 +37,8 @@ Watch your pets, your plants, your home, or anything else you want to securely a
 This app requires pairing between devices. Run the app in recording mode on one device (any Android 8+ device or a PC with a webcam). Using
 a pairing code or a QR, pair it with another devices set to watching mode. Connect anytime to watch and/or listen.
 
-Obviously, the recording device needs a camera and microphone, and the watching device needs a screen and optional speakers!
+Obviously, the recording device needs a camera and microphone, and the watching device needs a screen and optional speakers! A device
+without a camera can still run the app, but only to watch.
 
 The app provides an optional relay application to allow paired devices to see each other from anywhere. Both recording and watching devices
 can be then connected to from any network, they only need to be able to connect to the relay hostname/port.
@@ -53,7 +54,8 @@ service if you have one.
 - Silence detection to avoid sending audio when it's all quiet.
 - Customizable recording quality.
 - Draggable video feed to see the whole video feed on any screen.
-- In theory, it works on any Android 8+ device and any computer (with a webcam, if you want to record from it).
+- In theory, it works on any Android 8+ device and any computer (with a webcam, if you want to record from it). Apple Silicon Macs can
+  only watch.
 - Supports multiple recording devices and multiple watching devices.
 - Private, and without any cloud services or telemetry: it stays on your home's network.
 - You can also run your own relay server, to allow devices to stream securely from anywhere to anywhere.
@@ -89,13 +91,15 @@ You can install this app via open source app store [F-Droid](https://f-droid.org
 * On macOS (Apple Silicon), get the `org.vpilo.babymonitor-macosx-arm64-<version>.dmg`, open it and drag the app to Applications. It does
   not need Java. The app is not signed, so macOS blocks it on the first launch: allow it in System Settings > Privacy & Security, or run
   `xattr -d com.apple.quarantine /Applications/org.vpilo.babymonitor.app`.
+  Apple Silicon Macs can only watch: the webcam library used on desktop cannot record on them.
+* On an Intel Mac there is no release build yet: build the jar from source (see [Desktop](#desktop)). Intel Macs can both record and watch.
 
 # Usage
 
 ## First run
 
 Each device asks what it will do: record with its camera, or watch what another device is recording. The choice can be changed later from
-the menu. Give a camera a recognizable name in the settings, so you can find it when there are more cameras running.
+the menu. On a device where no camera is found, recording is disabled and the app can only watch. Give a camera a recognizable name in the settings, so you can find it when there are more cameras running.
 
 ## Pairing
 
