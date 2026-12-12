@@ -1,12 +1,13 @@
 package org.vpilo.babymonitor.camera.data
 
 import com.github.sarxos.webcam.Webcam
+import org.vpilo.babymonitor.camera.data.ktx.getWebcamOrNull
 import org.vpilo.babymonitor.common.Logger
 
 internal actual class CameraInfoDataSource(
     webcamGetter: () -> Webcam?,
 ) {
-    actual constructor() : this({ Webcam.getDefault() })
+    actual constructor() : this(::getWebcamOrNull)
 
     private val webcam: Webcam? = webcamGetter()
 

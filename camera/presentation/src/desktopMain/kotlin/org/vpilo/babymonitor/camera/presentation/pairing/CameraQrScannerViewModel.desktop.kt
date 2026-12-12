@@ -36,7 +36,7 @@ actual class CameraQrScannerViewModel internal constructor(
         coroutineContext: CoroutineContext,
     ) : this(
         coroutineContext,
-        { Webcam.getDefault() },
+        { runCatching { Webcam.getDefault() }.getOrNull() },
     )
 
     private val scope = CoroutineScope(coroutineContext)
