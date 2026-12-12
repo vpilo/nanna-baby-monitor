@@ -77,6 +77,12 @@ compose.desktop {
                         <string>The camera is streamed to the paired monitor devices.</string>
                         <key>NSMicrophoneUsageDescription</key>
                         <string>The microphone is streamed to the paired monitor devices.</string>
+                        <key>NSLocalNetworkUsageDescription</key>
+                        <string>The local network is used to find and connect to the other baby monitor devices.</string>
+                        <key>NSBonjourServices</key>
+                        <array>
+                            <string>_babymonitor._tcp</string>
+                        </array>
                         """.trimIndent()
                 }
             }
