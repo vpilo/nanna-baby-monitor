@@ -87,10 +87,10 @@ service if you have one.
 You can install this app via open source app store [F-Droid](https://f-droid.org/en/packages/org.vpilo.babymonitor/), or via [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.vpilo.babymonitor%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fvpilo%2Fnanna-baby-monitor%22%2C%22author%22%3A%22Valerio%20Pilo%22%2C%22name%22%3A%22Nanna%20Baby%20Monitor%22%7D); otherwise, you can always download the latest release on [GitHub](https://github.com/vpilo/nanna-baby-monitor/releases):
 * For Android, get the APK
 * For Linux, get the AppImage (or the jar) for your architecture.
-* On Windows, get the `org.vpilo.babymonitor-windows-x86_64-<version>.zip`, unzip it and run `org.vpilo.babymonitor.exe`. It does not need Java.
+* On Windows, get the `org.vpilo.babymonitor-windows-x86_64-<version>.zip`, unzip it and run `Nanna Baby Monitor.exe`. It does not need Java.
 * On macOS (Apple Silicon), get the `org.vpilo.babymonitor-macosx-arm64-<version>.dmg`, open it and drag the app to Applications. It does
   not need Java. The app is not signed, so macOS blocks it on the first launch: allow it in System Settings > Privacy & Security, or run
-  `xattr -d com.apple.quarantine /Applications/org.vpilo.babymonitor.app`.
+  `xattr -d com.apple.quarantine "/Applications/Nanna Baby Monitor.app"`.
   Apple Silicon Macs can only watch: the webcam library used on desktop cannot record on them.
 * On an Intel Mac there is no release build yet: build the jar from source (see [Desktop](#desktop)). Intel Macs can both record and watch.
 

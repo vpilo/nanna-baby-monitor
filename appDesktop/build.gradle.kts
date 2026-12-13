@@ -41,7 +41,9 @@ compose.desktop {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage, TargetFormat.Exe, TargetFormat.Dmg)
             modules("java.instrument", "java.management", "java.naming", "jdk.jfr", "jdk.unsupported")
 
-            packageName = "org.vpilo.babymonitor"
+            // The AppImage packaging and its .desktop entry depend on the reverse-DNS launcher name.
+            val isLinuxHost = providers.systemProperty("os.name").get().startsWith("Linux")
+            packageName = if (isLinuxHost) "org.vpilo.babymonitor" else "Nanna Baby Monitor"
             packageVersion = appVersion.versionCore
             description = "Nanna Baby Monitor. Camera application to stream audio and video to and from Android and Desktop devices"
             copyright = "© 2026 Valerio Pilo. All rights reserved."
