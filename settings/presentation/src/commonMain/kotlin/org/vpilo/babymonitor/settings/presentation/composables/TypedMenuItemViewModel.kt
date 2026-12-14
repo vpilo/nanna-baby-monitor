@@ -1,5 +1,6 @@
 package org.vpilo.babymonitor.settings.presentation.composables
 
+import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.model.viewmodel.AppViewModel
 
 data class BooleanMenuItemState(
@@ -23,16 +24,24 @@ abstract class BooleanMenuItemViewModel(
     TAG = tag,
     initialState = BooleanMenuItemState(isAvailable = false, value = false),
 ) {
-    abstract fun readValue(): Boolean
+    abstract suspend fun readValue(): Boolean
+
+    abstract suspend fun writeValue(new: Boolean): Boolean
 
     final override fun SubscriptionScope.onSubscribed() {
-        state.copy(isAvailable = true, value = readValue()).update()
+        vmScope.launch {
+            state.copy(isAvailable = true, value = readValue()).update()
+        }
     }
 
     final override fun onAction(action: BooleanMenuItemAction) {
-        when (action) {
-            is BooleanMenuItemAction.SetValue -> {
-                state.copy(value = action.value).update()
+        vmScope.launch {
+            when (action) {
+                is BooleanMenuItemAction.SetValue -> {
+                    if (writeValue(action.value)) {
+                        state.copy(value = action.value).update()
+                    }
+                }
             }
         }
     }

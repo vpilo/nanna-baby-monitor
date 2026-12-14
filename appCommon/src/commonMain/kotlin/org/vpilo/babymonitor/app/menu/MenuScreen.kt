@@ -57,7 +57,7 @@ fun MenuScreen(
             menuItems = {
                 AppMenuContents(
                     currentRole = state.currentRole,
-                    showDisconnect = state.isConnected,
+                    isConnected = state.isConnected,
                     onNavigateTo = onNavigateTo,
                     onSendErrorReport = { viewModel.send(MenuScreenAction.SendErrorReport) },
                     onDisconnect = { viewModel.send(MenuScreenAction.Disconnect) },

@@ -37,6 +37,7 @@ import org.vpilo.babymonitor.app.settings.KeepScreenOn
 import org.vpilo.babymonitor.camera.model.settings.CameraResolution
 import org.vpilo.babymonitor.camera.model.settings.LowLightBoost
 import org.vpilo.babymonitor.camera.model.settings.SilenceDetectionThreshold
+import org.vpilo.babymonitor.camera.presentation.LowLightBoostMenuItem
 import org.vpilo.babymonitor.data.settings.AudioOutputRoute
 import org.vpilo.babymonitor.model.AppRole
 import org.vpilo.babymonitor.network.model.settings.RelayHost
@@ -55,12 +56,12 @@ import org.vpilo.babymonitor.settings.presentation.composables.MenuSettingItemVi
 @Composable
 fun ColumnScope.AppMenuContents(
     currentRole: AppRole,
-    showDisconnect: Boolean,
+    isConnected: Boolean,
     onNavigateTo: (Route, popUpTo: Route?) -> Unit,
     onSendErrorReport: () -> Unit,
     onDisconnect: () -> Unit,
 ) {
-    if (currentRole == AppRole.CLIENT && showDisconnect) {
+    if (currentRole == AppRole.CLIENT && isConnected) {
         BaseMenuItem(
             imageVector = vectorResource(Res.drawable.disconnect),
             title = stringResource(Res.string.menu_disconnect_title),
@@ -83,6 +84,7 @@ fun ColumnScope.AppMenuContents(
             setting = Setting.CameraResolution,
             imageVector = vectorResource(Res.drawable.high_quality),
         )
+        //the new option should fix up both client and server; the client needs to just have a connection to CameraInfo where it can send data to the server
         MenuSettingItem(
             setting = Setting.LowLightBoost,
             imageVector = Icons.Default.BrightnessMedium,
@@ -91,6 +93,8 @@ fun ColumnScope.AppMenuContents(
             setting = Setting.SilenceDetectionThreshold,
             imageVector = Icons.Default.NoiseAware,
         )
+    } else if (currentRole == AppRole.CLIENT && isConnected) {
+        LowLightBoostMenuItem(imageVector = Icons.Default.BrightnessMedium)
     }
 
     if (currentRole == AppRole.CLIENT) {
@@ -169,7 +173,7 @@ private fun AppMenuContentsServerPreview() =
         Column {
             AppMenuContents(
                 currentRole = AppRole.SERVER,
-                showDisconnect = true,
+                isConnected = true,
                 onNavigateTo = { _, _ -> },
                 onSendErrorReport = {},
                 onDisconnect = {},
@@ -188,7 +192,7 @@ private fun AppMenuContentsClientPreview() =
         Column {
             AppMenuContents(
                 currentRole = AppRole.CLIENT,
-                showDisconnect = true,
+                isConnected = true,
                 onNavigateTo = { _, _ -> },
                 onSendErrorReport = {},
                 onDisconnect = {},
