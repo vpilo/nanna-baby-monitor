@@ -56,7 +56,11 @@ internal actual fun PanningVideoFeedContent(
     ) {
         onSurface { surface, _, _ ->
             androidVideoStream.attachSurface(surface)
-            surface.onDestroyed { androidVideoStream.detachSurface(surface) }
+            surface.onDestroyed {
+                androidVideoStream.detachSurface(surface)
+                // AndroidEmbeddedExternalSurface creates this Surface but never releases it.
+                surface.release()
+            }
         }
     }
 }
