@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NoiseAware
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.outlined.LocalCafe
 import androidx.compose.material.icons.outlined.Output
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -32,6 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.koin.core.module.dsl.viewModelOf
 import org.vpilo.babymonitor.app.navigation.Route
+import org.vpilo.babymonitor.app.settings.KeepScreenOn
 import org.vpilo.babymonitor.camera.model.settings.CameraResolution
 import org.vpilo.babymonitor.camera.model.settings.LowLightBoost
 import org.vpilo.babymonitor.camera.model.settings.SilenceDetectionThreshold
@@ -91,10 +93,16 @@ fun ColumnScope.AppMenuContents(
         )
     }
 
-    if (currentRole == AppRole.CLIENT && PlatformAvailability.AndroidOnly.isSupportedOnCurrentPlatform) {
-        MenuSettingEnumItem(
-            setting = Setting.AudioOutputRoute,
-            imageVector = Icons.Outlined.Output,
+    if (currentRole == AppRole.CLIENT) {
+        if (PlatformAvailability.AndroidOnly.isSupportedOnCurrentPlatform) {
+            MenuSettingEnumItem(
+                setting = Setting.AudioOutputRoute,
+                imageVector = Icons.Outlined.Output,
+            )
+        }
+        MenuSettingItem(
+            setting = Setting.KeepScreenOn,
+            imageVector = Icons.Outlined.LocalCafe,
         )
     }
 

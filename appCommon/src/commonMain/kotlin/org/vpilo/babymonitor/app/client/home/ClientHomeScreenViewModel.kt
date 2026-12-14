@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.app.settings.ClientEnabledAudio
 import org.vpilo.babymonitor.app.settings.ClientEnabledVideo
+import org.vpilo.babymonitor.app.settings.KeepScreenOn
 import org.vpilo.babymonitor.model.CaptureMode
 import org.vpilo.babymonitor.model.OpaqueVideoStream
 import org.vpilo.babymonitor.model.repository.ConnectionState
@@ -59,6 +60,10 @@ class ClientHomeScreenViewModel(
             if (netState is ConnectionState.Disconnected) {
                 ClientHomeScreenEffect.Disconnected.sendEffect()
             }
+        }
+
+        settingsRepository.flowOf(Setting.KeepScreenOn).subscribe {
+            state.copy(keepScreenOn = it && state.captureMode != CaptureMode.AUDIO_ONLY).update()
         }
 
         combine(

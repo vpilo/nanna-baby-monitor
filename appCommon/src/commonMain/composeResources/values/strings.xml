@@ -96,4 +96,7 @@
     <string name="menu_paired_devices_description">View and unpair the devices paired with this one</string>
     <string name="relay_version_mismatch_relay_outdated">The relay server is older than this app and no longer compatible. Update it to use the relay.</string>
     <string name="relay_version_mismatch_app_outdated">This app is older than the relay server and no longer compatible. Update it to use the relay.</string>
+
+    <string name="setting_keep_screen_on_title">Keep screen on</string>
+    <string name="setting_keep_screen_on_description">Keeps the screen on while streaming.</string>
 </resources>

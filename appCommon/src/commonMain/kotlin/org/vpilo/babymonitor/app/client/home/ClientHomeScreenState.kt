@@ -11,4 +11,5 @@ data class ClientHomeScreenState(
     val signalQuality: Int = DEVICE_STATE_DATA_UNAVAILABLE,
     val isAudioPlaying: Boolean = false,
     val isVideoPlaying: Boolean = false,
+    val keepScreenOn: Boolean = false,
 )

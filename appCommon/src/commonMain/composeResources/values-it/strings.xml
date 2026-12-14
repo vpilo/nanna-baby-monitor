@@ -92,4 +92,7 @@
     <string name="menu_paired_devices_description">Vedi e dissocia i dispositivi associati</string>
     <string name="relay_version_mismatch_relay_outdated">Il server relay è meno recente di questa app e non è più compatibile. Aggiornalo per usare il relay.</string>
     <string name="relay_version_mismatch_app_outdated">Questa app è meno recente del server relay e non è più compatibile. Aggiornala per usare il relay.</string>
+
+    <string name="setting_keep_screen_on_title">Tieni lo schermo acceso</string>
+    <string name="setting_keep_screen_on_description">Mantieni lo schermo acceso durante lo streaming video.</string>
 </resources>

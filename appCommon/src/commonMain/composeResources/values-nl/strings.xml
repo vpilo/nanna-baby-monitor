@@ -92,4 +92,7 @@
     <string name="menu_paired_devices_description">Bekijk en ontkoppel de apparaten die aan dit apparaat zijn gekoppeld</string>
     <string name="relay_version_mismatch_relay_outdated">De relayserver is ouder dan deze app en niet meer compatibel. Werk hem bij om de relay te gebruiken.</string>
     <string name="relay_version_mismatch_app_outdated">Deze app is ouder dan de relayserver en niet meer compatibel. Werk deze app bij om de relay te gebruiken.</string>
+
+    <string name="setting_keep_screen_on_title">Scherm aan houden</string>
+    <string name="setting_keep_screen_on_description">Houdt het scherm aan tijdens het streamen.</string>
 </resources>
