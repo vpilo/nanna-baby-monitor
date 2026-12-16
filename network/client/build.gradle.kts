@@ -21,6 +21,7 @@ kotlin {
             implementation(project(":common"))
             implementation(project(":model"))
             implementation(project(":codec"))
+            implementation(project(":camera:model"))
             implementation(project(":settings:model"))
             implementation(project(":network:internal"))
             implementation(project(":network:security"))

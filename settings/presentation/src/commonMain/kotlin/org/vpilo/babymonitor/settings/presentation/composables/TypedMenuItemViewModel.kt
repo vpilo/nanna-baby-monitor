@@ -1,5 +1,6 @@
 package org.vpilo.babymonitor.settings.presentation.composables
 
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.model.viewmodel.AppViewModel
 
@@ -24,6 +25,8 @@ abstract class BooleanMenuItemViewModel(
     TAG = tag,
     initialState = BooleanMenuItemState(isAvailable = false, value = false),
 ) {
+    abstract val isAvailable: Flow<Boolean>
+
     abstract suspend fun readValue(): Boolean
 
     abstract suspend fun writeValue(new: Boolean): Boolean

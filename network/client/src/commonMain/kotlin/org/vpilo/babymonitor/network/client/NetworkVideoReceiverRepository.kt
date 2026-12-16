@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import org.vpilo.babymonitor.camera.model.CameraInfoRepository
 import org.vpilo.babymonitor.codec.VideoDecoder
 import org.vpilo.babymonitor.model.OpaqueVideoStream
 import org.vpilo.babymonitor.model.repository.StreamingVideoReceiverRepository
@@ -12,6 +13,7 @@ import kotlin.coroutines.CoroutineContext
 internal class NetworkVideoReceiverRepository(
     dataSource: NetworkVideoDataSource,
     coroutineContext: CoroutineContext,
+    cameraInfoRepository: CameraInfoRepository,
 ) : StreamingVideoReceiverRepository {
     private val coroutineScope = CoroutineScope(coroutineContext)
     private val decoder = VideoDecoder(input = dataSource.frames, coroutineContext = coroutineContext)
@@ -23,5 +25,8 @@ internal class NetworkVideoReceiverRepository(
             .onEach { active ->
                 if (active) decoder.start() else decoder.stop()
             }.launchIn(coroutineScope)
+
+        cameraInfoRepository.isLowLightBoostEnabled
+            .onEach { dataSource. }
     }
 }

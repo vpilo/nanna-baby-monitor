@@ -31,13 +31,15 @@ import babymonitor.appcommon.generated.resources.menu_report_issue_description
 import babymonitor.appcommon.generated.resources.menu_report_issue_title
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.vpilo.babymonitor.app.menu.items.LowLightBoostMenuItem
+import org.vpilo.babymonitor.app.menu.items.SilenceDetectionThresholdMenuItem
 import org.vpilo.babymonitor.app.navigation.Route
 import org.vpilo.babymonitor.app.settings.KeepScreenOn
 import org.vpilo.babymonitor.camera.model.settings.CameraResolution
 import org.vpilo.babymonitor.camera.model.settings.LowLightBoost
 import org.vpilo.babymonitor.camera.model.settings.SilenceDetectionThreshold
-import org.vpilo.babymonitor.camera.presentation.LowLightBoostMenuItem
 import org.vpilo.babymonitor.data.settings.AudioOutputRoute
 import org.vpilo.babymonitor.model.AppRole
 import org.vpilo.babymonitor.network.model.settings.RelayHost
@@ -84,18 +86,16 @@ fun ColumnScope.AppMenuContents(
             setting = Setting.CameraResolution,
             imageVector = vectorResource(Res.drawable.high_quality),
         )
-        //the new option should fix up both client and server; the client needs to just have a connection to CameraInfo where it can send data to the server
-        MenuSettingItem(
-            setting = Setting.LowLightBoost,
-            imageVector = Icons.Default.BrightnessMedium,
-        )
         MenuSettingItem(
             setting = Setting.SilenceDetectionThreshold,
             imageVector = Icons.Default.NoiseAware,
         )
-    } else if (currentRole == AppRole.CLIENT && isConnected) {
-        LowLightBoostMenuItem(imageVector = Icons.Default.BrightnessMedium)
     }
+
+    LowLightBoostMenuItem(
+        imageVector = Icons.Default.BrightnessMedium,
+        viewModel = koinViewModel(),
+    )
 
     if (currentRole == AppRole.CLIENT) {
         if (PlatformAvailability.AndroidOnly.isSupportedOnCurrentPlatform) {

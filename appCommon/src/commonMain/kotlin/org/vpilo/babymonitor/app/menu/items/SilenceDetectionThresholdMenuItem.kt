@@ -1,4 +1,4 @@
-package org.vpilo.babymonitor.camera.presentation
+package org.vpilo.babymonitor.app.menu.items
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -11,10 +11,10 @@ import org.vpilo.babymonitor.settings.presentation.composables.BooleanMenuItem
 
 
 @Composable
-fun LowLightBoostMenuItem(
+fun SilenceDetectionThresholdMenuItem(
     modifier: Modifier = Modifier,
     imageVector: ImageVector?,
-    viewModel: LowLightBoostMenuItemViewModel  = koinViewModel<LowLightBoostMenuItemViewModel>(),
+    viewModel: SilenceDetectionThresholdMenuItemViewModel,
 ) =
     BooleanMenuItem(
         modifier = modifier,
