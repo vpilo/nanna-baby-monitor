@@ -48,7 +48,7 @@ import org.vpilo.babymonitor.network.security.crypto.sha256Fingerprint
 import org.vpilo.babymonitor.network.security.crypto.verifyClientHandshakeProof
 import org.vpilo.babymonitor.network.security.protocol.StreamType
 import org.vpilo.babymonitor.network.security.protocol.receiveSessionHandshakeRequestOrNull
-import org.vpilo.babymonitor.network.security.protocol.sendServerMessage
+import org.vpilo.babymonitor.network.security.protocol.sendServerStateMessage
 import org.vpilo.babymonitor.network.security.protocol.sendSessionHandshakeResponse
 import java.security.cert.X509Certificate
 import java.util.concurrent.atomic.AtomicInteger
@@ -272,7 +272,7 @@ class ReconnectionTest {
                                     salt,
                                     device.id.toByteArray() + byteArrayOf(StreamType.CONTROL.tag),
                                 )
-                            sendServerMessage(ServerState(batteryLevel = attempts.get()), cipher)
+                            sendServerStateMessage(ServerState(batteryLevel = attempts.get()), cipher)
                             sessions.send(this)
                             incoming.consumeEach {
                                 // Keep the authenticated session open until the test closes it.

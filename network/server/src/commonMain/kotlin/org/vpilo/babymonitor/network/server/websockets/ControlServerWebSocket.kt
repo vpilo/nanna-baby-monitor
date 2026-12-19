@@ -5,11 +5,15 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.common.Logger
 import org.vpilo.babymonitor.model.repository.DeviceId
+import org.vpilo.babymonitor.network.internal.protocol.ClientMessage
+import org.vpilo.babymonitor.network.internal.protocol.ServerMessage
 import org.vpilo.babymonitor.network.internal.protocol.runWebSocketCatching
 import org.vpilo.babymonitor.network.internal.repository.InternalActiveSessionsRepository
 import org.vpilo.babymonitor.network.model.repository.PairingStorageRepository
 import org.vpilo.babymonitor.network.security.protocol.StreamType
-import org.vpilo.babymonitor.network.security.protocol.sendServerMessage
+import org.vpilo.babymonitor.network.security.protocol.receiveControlRequestMessage
+import org.vpilo.babymonitor.network.security.protocol.receiveServerStateMessage
+import org.vpilo.babymonitor.network.security.protocol.sendServerStateMessage
 import org.vpilo.babymonitor.network.server.ServerStateDataSource
 import org.vpilo.babymonitor.network.server.session.serverSessionHandshake
 
@@ -28,16 +32,15 @@ internal suspend fun DefaultWebSocketSession.controlServerWebSocket(
                 launch {
                     runWebSocketCatching(TAG) {
                         serverStateDataSource.state.collect { state ->
-                            sendServerMessage(state, handshake.cipher)
+                            sendServerStateMessage(state, handshake.cipher)
                         }
                     }
                 }
 
-            // Drain incoming only to detect session closure.
             val readerJob =
                 launch {
-                    for (frame in incoming) {
-                        Logger.w(TAG) { "Unexpected frame from client: $frame" }
+                    when (val message = receiveControlRequestMessage(handshake.cipher)) {
+                        is ClientMessage.LowLightBoost -> dataSource.onServerStateReceived(message.payload)
                     }
                 }
 

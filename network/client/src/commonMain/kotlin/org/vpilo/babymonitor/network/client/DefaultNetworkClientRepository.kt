@@ -36,7 +36,6 @@ import org.vpilo.babymonitor.model.repository.LocalClientDeviceRepository
 import org.vpilo.babymonitor.network.internal.BackgroundServiceLink
 import org.vpilo.babymonitor.network.model.Constants
 import org.vpilo.babymonitor.network.model.Endpoints
-import org.vpilo.babymonitor.network.model.ServerState
 import org.vpilo.babymonitor.network.model.repository.NetworkClientRepository
 import org.vpilo.babymonitor.network.model.repository.PairingStorageRepository
 import org.vpilo.babymonitor.network.model.repository.RelayConfigurationRepository
@@ -47,7 +46,6 @@ import kotlin.coroutines.resume
 
 @Suppress("LongParameterList")
 internal class DefaultNetworkClientRepository(
-    networkControlDataSource: NetworkControlDataSource,
     private val relayConfigurationRepository: RelayConfigurationRepository,
     private val pairingStorageRepository: PairingStorageRepository,
     private val localClientDeviceRepository: LocalClientDeviceRepository,
@@ -65,7 +63,6 @@ internal class DefaultNetworkClientRepository(
     private val connectionState =
         MutableStateFlow<ConnectionState>(ConnectionState.Disconnected(ErrorReason.NotConnectedYet))
     override val connectionStateFlow: Flow<ConnectionState> = connectionState.asStateFlow()
-    override val serverStateFlow: Flow<ServerState> = networkControlDataSource.serverState
 
     /** Creates one processor on demand; reset completes its owner before another processor can start. */
     private fun createCommandProcessor(firstCommand: Command): Job {

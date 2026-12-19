@@ -12,7 +12,7 @@ import org.vpilo.babymonitor.network.model.transport.VersionMismatchException
  * Version of the communication protocol between devices.
  * Needs to be increased every time wire data between devices is changed!
  */
-const val DEVICE_PROTOCOL_VERSION: Int = 1
+const val DEVICE_PROTOCOL_VERSION: Int = 2
 
 /**
  * Version of the communication protocol between a device and a relay.

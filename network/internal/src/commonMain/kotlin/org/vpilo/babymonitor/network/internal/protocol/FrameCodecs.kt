@@ -1,9 +1,11 @@
 package org.vpilo.babymonitor.network.internal.protocol
 
+import jdk.jfr.Enabled
 import org.vpilo.babymonitor.model.CaptureMode
 import org.vpilo.babymonitor.model.EncodedAudioStreamChunk
 import org.vpilo.babymonitor.model.EncodedVideoStreamChunk
 import org.vpilo.babymonitor.model.repository.DEVICE_STATE_DATA_UNAVAILABLE
+import org.vpilo.babymonitor.network.model.ClientControlRequest
 import org.vpilo.babymonitor.network.model.ServerState
 
 private const val VIDEO_HEADER_SIZE = 1 + 1 + 4 + 4
@@ -50,8 +52,29 @@ sealed interface ServerMessage {
     }
 }
 
-fun encodeServerMessage(payload: ServerState): ByteArray =
-    "${ServerMessage.Key.State}\n${payload.captureMode},${payload.batteryLevel},${payload.signalQuality}".encodeToByteArray()
+sealed interface ClientMessage {
+    val key: Key
+
+    data class LowLightBoost(
+        val enabled: Boolean,
+    ) : ClientMessage {
+        override val key: Key = Key.LowLightBoost
+    }
+
+    enum class Key {
+        LowLightBoost,
+    }
+}
+
+fun encodeServerStateMessage(payload: ServerState): ByteArray =
+    "${ServerMessage.Key.State}\n${payload.captureMode},${payload.batteryLevel},${payload.signalQuality},${payload.lowLightBoost}"
+        .encodeToByteArray()
+
+fun encodeClientControlRequestMessage(payload: ClientControlRequest): ByteArray =
+    when (payload) {
+        is ClientControlRequest.LowLightBoost -> "${ClientMessage.Key.LowLightBoost}\n=${payload.enabled}"
+        else -> error("Type ${payload::class} not supported")
+    }.encodeToByteArray()
 
 fun decodeServerMessage(data: ByteArray): ServerMessage {
     val content = data.decodeToString().split('\n', limit = 2)
@@ -59,7 +82,7 @@ fun decodeServerMessage(data: ByteArray): ServerMessage {
     val (key, payload) = content
     return when (key) {
         ServerMessage.Key.State.name -> {
-            val (captureMode, batteryLevel, signalQuality) = payload.split(',')
+            val (captureMode, batteryLevel, signalQuality, lowLightBoost) = payload.split(',')
             ServerMessage.State(
                 ServerState(
                     isAvailableOnLocalNetwork = true, // Ignored by clients
@@ -67,7 +90,25 @@ fun decodeServerMessage(data: ByteArray): ServerMessage {
                     captureMode = CaptureMode.valueOf(captureMode),
                     batteryLevel = batteryLevel.toIntOrNull() ?: DEVICE_STATE_DATA_UNAVAILABLE,
                     signalQuality = signalQuality.toIntOrNull() ?: DEVICE_STATE_DATA_UNAVAILABLE,
+                    lowLightBoost = lowLightBoost.toBoolean(),
                 ),
+            )
+        }
+
+        else -> {
+            error("Incoming message key $key was not recognized")
+        }
+    }
+}
+
+fun decodeClientMessage(data: ByteArray): ClientMessage {
+    val content = data.decodeToString().split('\n', limit = 2)
+    check(content.size == 2) { "Invalid frame format, expected type key and payload" }
+    val (key, payload) = content
+    return when (key) {
+        ClientMessage.Key.LowLightBoost.name -> {
+            ClientMessage.LowLightBoost(
+                enabled = payload.toBoolean(),
             )
         }
 

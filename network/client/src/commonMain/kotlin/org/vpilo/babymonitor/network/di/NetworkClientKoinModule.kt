@@ -12,6 +12,7 @@ import org.vpilo.babymonitor.model.repository.StreamingVideoReceiverRepository
 import org.vpilo.babymonitor.network.client.ClientConnectionTransport
 import org.vpilo.babymonitor.network.client.DefaultClientConnectionTransport
 import org.vpilo.babymonitor.network.client.DefaultNetworkClientRepository
+import org.vpilo.babymonitor.network.client.DefaultNetworkControlRepository
 import org.vpilo.babymonitor.network.client.NetworkAudioDataSource
 import org.vpilo.babymonitor.network.client.NetworkAudioReceiverRepository
 import org.vpilo.babymonitor.network.client.NetworkControlDataSource
@@ -23,6 +24,7 @@ import org.vpilo.babymonitor.network.internal.BackgroundServiceLink
 import org.vpilo.babymonitor.network.internal.di.networkInternalKoinModule
 import org.vpilo.babymonitor.network.model.pairing.ClientPairingRepository
 import org.vpilo.babymonitor.network.model.repository.NetworkClientRepository
+import org.vpilo.babymonitor.network.model.repository.NetworkControlRepository
 import org.vpilo.babymonitor.network.model.repository.RemoteDiscoveryRepository
 import org.vpilo.babymonitor.network.security.di.networkSecurityKoinModule
 import org.vpilo.babymonitor.network.security.identity.DeviceIdentity
@@ -37,18 +39,22 @@ val networkClientKoinModule: Module =
         singleOf(::NetworkAudioDataSource)
         singleOf(::NetworkVideoDataSource)
 
-        // SharedResourceHolder repositories must be singletons to maintain their state.
+        singleOf(::DefaultNetworkControlRepository)
+            .bind< NetworkControlRepository>()
         singleOf(::NetworkAudioReceiverRepository)
             .bind<StreamingAudioReceiverRepository>()
         singleOf(::NetworkVideoReceiverRepository)
             .bind<StreamingVideoReceiverRepository>()
+        singleOf(::DefaultRemoteDiscoveryRepository)
+            .bind<RemoteDiscoveryRepository>()
+        single { DefaultClientPairingRepository(loadIdentity = { DeviceIdentity.loadOrCreate() }) }
+            .bind<ClientPairingRepository>()
 
         factoryOf(::DefaultClientConnectionTransport)
             .bind<ClientConnectionTransport>()
 
         single<NetworkClientRepository> {
             DefaultNetworkClientRepository(
-                networkControlDataSource = get(),
                 relayConfigurationRepository = get(),
                 pairingStorageRepository = get(),
                 localClientDeviceRepository = get(),
@@ -60,9 +66,4 @@ val networkClientKoinModule: Module =
                 foregroundLinkFactory = { onStopped -> BackgroundServiceLink(AppRole.CLIENT, onStopped) },
             )
         }
-
-        singleOf(::DefaultRemoteDiscoveryRepository)
-            .bind<RemoteDiscoveryRepository>()
-        single { DefaultClientPairingRepository(loadIdentity = { DeviceIdentity.loadOrCreate() }) }
-            .bind<ClientPairingRepository>()
     }

@@ -13,7 +13,6 @@ import kotlin.coroutines.CoroutineContext
 internal class NetworkVideoReceiverRepository(
     dataSource: NetworkVideoDataSource,
     coroutineContext: CoroutineContext,
-    cameraInfoRepository: CameraInfoRepository,
 ) : StreamingVideoReceiverRepository {
     private val coroutineScope = CoroutineScope(coroutineContext)
     private val decoder = VideoDecoder(input = dataSource.frames, coroutineContext = coroutineContext)
@@ -25,8 +24,5 @@ internal class NetworkVideoReceiverRepository(
             .onEach { active ->
                 if (active) decoder.start() else decoder.stop()
             }.launchIn(coroutineScope)
-
-        cameraInfoRepository.isLowLightBoostEnabled
-            .onEach { dataSource. }
     }
 }
