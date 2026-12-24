@@ -30,7 +30,7 @@ fun <T : Enum<*>> MenuSettingEnumItem(
 
     val viewModel: MenuSettingItemViewModel =
         koinViewModel(
-            //     key = setting.id.value,
+             key = setting.id.value,
             parameters = { parametersOf(setting) },
         )
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()

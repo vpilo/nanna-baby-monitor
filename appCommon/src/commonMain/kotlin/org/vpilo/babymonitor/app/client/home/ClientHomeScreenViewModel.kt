@@ -17,6 +17,7 @@ import org.vpilo.babymonitor.model.repository.StreamingVideoReceiverRepository
 import org.vpilo.babymonitor.model.usecase.PlayReceivedAudioUseCase
 import org.vpilo.babymonitor.model.viewmodel.AppViewModel
 import org.vpilo.babymonitor.network.model.repository.NetworkClientRepository
+import org.vpilo.babymonitor.network.model.repository.NetworkControlRepository
 import org.vpilo.babymonitor.settings.model.Setting
 import org.vpilo.babymonitor.settings.model.repository.SettingsRepository
 
@@ -24,6 +25,7 @@ import org.vpilo.babymonitor.settings.model.repository.SettingsRepository
 class ClientHomeScreenViewModel(
     private val audioReceiverRepository: StreamingAudioReceiverRepository,
     private val videoReceiverRepository: StreamingVideoReceiverRepository,
+    private val networkControlRepository: NetworkControlRepository,
     private val networkClientRepository: NetworkClientRepository,
     private val settingsRepository: SettingsRepository,
     private val playReceivedAudio: PlayReceivedAudioUseCase,
@@ -34,7 +36,7 @@ class ClientHomeScreenViewModel(
     private val isAudioEnabled: Flow<Boolean> =
         combine(
             settingsRepository.flowOf(Setting.ClientEnabledAudio),
-            networkClientRepository.serverStateFlow,
+            networkControlRepository.serverStateFlow,
         ) { isEnabled, serverState ->
             isEnabled && serverState.isAvailable && serverState.captureMode != CaptureMode.VIDEO_ONLY
         }.distinctUntilChanged()
@@ -42,7 +44,7 @@ class ClientHomeScreenViewModel(
     private val isVideoEnabled: Flow<Boolean> =
         combine(
             settingsRepository.flowOf(Setting.ClientEnabledVideo),
-            networkClientRepository.serverStateFlow,
+            networkControlRepository.serverStateFlow,
         ) { isEnabled, serverState ->
             isEnabled && serverState.isAvailable && serverState.captureMode != CaptureMode.AUDIO_ONLY
         }.distinctUntilChanged()
@@ -77,7 +79,7 @@ class ClientHomeScreenViewModel(
                 ).update()
         }.subscribe {}
 
-        networkClientRepository.serverStateFlow.subscribe { serverState ->
+        networkControlRepository.serverStateFlow.subscribe { serverState ->
             state
                 .copy(
                     captureMode = serverState.captureMode,

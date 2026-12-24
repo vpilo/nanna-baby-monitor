@@ -34,7 +34,6 @@ import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.vpilo.babymonitor.app.menu.items.LowLightBoostMenuItem
-import org.vpilo.babymonitor.app.menu.items.SilenceDetectionThresholdMenuItem
 import org.vpilo.babymonitor.app.navigation.Route
 import org.vpilo.babymonitor.app.settings.KeepScreenOn
 import org.vpilo.babymonitor.camera.model.settings.CameraResolution

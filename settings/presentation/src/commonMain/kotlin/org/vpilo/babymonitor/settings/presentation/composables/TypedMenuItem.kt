@@ -1,10 +1,8 @@
 package org.vpilo.babymonitor.settings.presentation.composables
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 
 @Composable
@@ -13,13 +11,9 @@ fun BooleanMenuItem(
     imageVector: ImageVector? = null,
     title: String,
     description: String? = null,
-    viewModel: BooleanMenuItemViewModel,
+    value: Boolean,
+    onValueChanged: (Boolean) -> Unit,
 ) {
-    val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-
-    if (!state.isAvailable)
-        return
-
     BaseMenuItem(
         modifier = modifier,
         imageVector = imageVector,
@@ -27,10 +21,8 @@ fun BooleanMenuItem(
         description = description,
         endContent = {
             ThemedSwitch(
-                checked = state.value,
-                onCheckedChange = {
-                    viewModel.send(BooleanMenuItemAction.SetValue(it))
-                },
+                checked = value,
+                onCheckedChange = onValueChanged,
             )
         },
     )
@@ -42,11 +34,11 @@ fun MultipleChoiceMenuItem(
     imageVector: ImageVector? = null,
     title: String,
     description: String? = null,
-    viewModel: MultipleChoiceMenuItemViewModel,
+    choices: Map<String, String>,
+    value: String,
+    onValueChanged: (String) -> Unit,
 ) {
-    val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-
-    if (!state.isAvailable || state.values.isEmpty())
+    if (choices.isEmpty())
         return
 
     BaseMenuItem(
@@ -56,9 +48,9 @@ fun MultipleChoiceMenuItem(
         description = description,
         bottomContent = {
             ThemedDropDownMenu(
-                currentValue =state.value,
-                values = state.values.mapIndexed { index, string -> index.toString() to string }.toMap(),
-                onValueChanged = { newValue -> viewModel.send(MultipleChoiceMenuItemAction.SetValue(newValue)) },
+                currentValue = value,
+                values = choices,
+                onValueChanged = onValueChanged,
             )
         },
     )

@@ -1,8 +1,10 @@
 package org.vpilo.babymonitor.network.client.websockets
 
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.vpilo.babymonitor.common.Logger
 import org.vpilo.babymonitor.model.Device
 import org.vpilo.babymonitor.model.repository.DeviceId
 import org.vpilo.babymonitor.network.client.NetworkControlDataSource
@@ -27,8 +29,10 @@ internal suspend fun DefaultClientWebSocketSession.controlClientWebSocket(
 
     activeSessionsRepository.register(serverDeviceId, this)
 
+    dataSource.clear()
     val senderJob = launch {
         dataSource.outgoingRequestChannel.receiveAsFlow().collect {
+            Logger.i("ControlClientWS") { "Sending $it" }
             sendControlRequestMessage(payload = it, cipher = cipher)
         }
     }
@@ -41,6 +45,7 @@ internal suspend fun DefaultClientWebSocketSession.controlClientWebSocket(
             }
         }
     } finally {
+        dataSource.clear()
         senderJob.cancel()
         activeSessionsRepository.unregister(serverDeviceId, this)
     }

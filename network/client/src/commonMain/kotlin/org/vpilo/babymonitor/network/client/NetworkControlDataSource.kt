@@ -30,7 +30,15 @@ internal class NetworkControlDataSource {
     }
 
     internal suspend fun enableLowLightBoost(enabled: Boolean) {
+        if (serverState.value.lowLightBoost == enabled) return
         outgoingRequestChannel.send(ClientControlRequest.LowLightBoost(enabled))
+    }
+
+    internal fun clear() {
+        collector.value = ServerState()
+        while (outgoingRequestChannel.tryReceive().isSuccess) {
+            // Drain the channel.
+        }
     }
 
     private companion object {

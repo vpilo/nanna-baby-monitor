@@ -4,7 +4,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import org.vpilo.babymonitor.camera.model.CameraInfoRepository
 import org.vpilo.babymonitor.codec.VideoDecoder
 import org.vpilo.babymonitor.model.OpaqueVideoStream
 import org.vpilo.babymonitor.model.repository.StreamingVideoReceiverRepository

@@ -1,6 +1,5 @@
 package org.vpilo.babymonitor.network.internal.protocol
 
-import jdk.jfr.Enabled
 import org.vpilo.babymonitor.model.CaptureMode
 import org.vpilo.babymonitor.model.EncodedAudioStreamChunk
 import org.vpilo.babymonitor.model.EncodedVideoStreamChunk
@@ -72,7 +71,7 @@ fun encodeServerStateMessage(payload: ServerState): ByteArray =
 
 fun encodeClientControlRequestMessage(payload: ClientControlRequest): ByteArray =
     when (payload) {
-        is ClientControlRequest.LowLightBoost -> "${ClientMessage.Key.LowLightBoost}\n=${payload.enabled}"
+        is ClientControlRequest.LowLightBoost -> "${ClientMessage.Key.LowLightBoost}\n${payload.enabled}"
         else -> error("Type ${payload::class} not supported")
     }.encodeToByteArray()
 
@@ -105,10 +104,11 @@ fun decodeClientMessage(data: ByteArray): ClientMessage {
     val content = data.decodeToString().split('\n', limit = 2)
     check(content.size == 2) { "Invalid frame format, expected type key and payload" }
     val (key, payload) = content
+    val (lowLightBoost) = payload.split(',')
     return when (key) {
         ClientMessage.Key.LowLightBoost.name -> {
             ClientMessage.LowLightBoost(
-                enabled = payload.toBoolean(),
+                enabled = lowLightBoost.toBoolean(),
             )
         }
 

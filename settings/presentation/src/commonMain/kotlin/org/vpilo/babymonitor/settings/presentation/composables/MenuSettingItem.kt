@@ -57,6 +57,8 @@ fun <T : Any> MenuSettingItem(
         "MenuSettingItem only supports PrimitiveSetting, but got ${setting::class.simpleName}"
     }
 
+Logger.i("SETTING ITEM") {"state: $state"}
+
     BaseMenuItem(
         modifier = modifier,
         imageVector = imageVector,
