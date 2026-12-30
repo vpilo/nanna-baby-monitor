@@ -3,6 +3,7 @@ package org.vpilo.babymonitor.camera.data
 import kotlinx.coroutines.flow.Flow
 import org.vpilo.babymonitor.camera.model.CameraInfoRepository
 import org.vpilo.babymonitor.camera.model.settings.LowLightBoost
+import org.vpilo.babymonitor.camera.model.settings.SilenceDetectionThreshold
 import org.vpilo.babymonitor.settings.model.Setting
 import org.vpilo.babymonitor.settings.model.repository.SettingsRepository
 
@@ -18,4 +19,9 @@ class DefaultCameraInfoRepository(
     override suspend fun setLowLightBoostEnabled(enabled: Boolean) {
         settingsRepository.save(Setting.LowLightBoost, enabled)
     }
+
+    override val silenceDetectionThreshold: Flow<Int> = settingsRepository.flowOf(Setting.SilenceDetectionThreshold)
+
+    override suspend fun setSilenceDetectionThreshold(value: Int): Boolean =
+        settingsRepository.save(Setting.SilenceDetectionThreshold, value)
 }

@@ -99,8 +99,14 @@ class PrimitiveSetting<T : Any>(
     override val platform: PlatformAvailability = PlatformAvailability.AllPlatforms,
     override val type: KClass<T>,
     override val default: T,
-    override val validateChange: suspend (T) -> T? = { it },
     val limits: IntRange? = null,
+    override val validateChange: suspend (T) -> T? = {
+        limits
+            ?.let { range ->
+                if ((it as Int?) in range) it else null
+            }
+            ?: it
+    },
 ) : Setting<T> {
     init {
         require(limits == null || (type == Int::class && (default as Int) in limits)) {

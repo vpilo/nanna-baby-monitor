@@ -7,6 +7,7 @@ data class ServerState(
     val batteryLevel: Int = 100,
     val signalQuality: Int = 100,
     val lowLightBoost: Boolean = false,
+    val silenceDetectionThreshold: Int = -1,
     // Properties not used in client network repository:
     val isAvailableOnLocalNetwork: Boolean = false,
     val isAvailableOnRelay: Boolean = false,

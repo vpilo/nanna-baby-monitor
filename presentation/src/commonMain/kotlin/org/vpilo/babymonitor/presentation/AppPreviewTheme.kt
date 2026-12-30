@@ -38,7 +38,7 @@ fun AppPreviewTheme(
                 override suspend fun <T : Any> save(
                     setting: Setting<T>,
                     value: T,
-                ) = Unit
+                ): Boolean = false
 
                 override fun <T : Any> saveDelayed(
                     setting: Setting<T>,

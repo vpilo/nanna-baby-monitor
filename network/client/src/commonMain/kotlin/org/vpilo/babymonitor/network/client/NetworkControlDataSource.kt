@@ -27,6 +27,11 @@ internal class NetworkControlDataSource {
         outgoingRequestChannel.send(ClientControlRequest.LowLightBoost(enabled))
     }
 
+    internal suspend fun setSilenceDetectionThreshold(value: Int) {
+        if (serverState.value.silenceDetectionThreshold == value) return
+        outgoingRequestChannel.send(ClientControlRequest.SilenceDetectionThreshold(value))
+    }
+
     internal fun clear() {
         collector.value = ServerState()
         while (outgoingRequestChannel.tryReceive().isSuccess) {

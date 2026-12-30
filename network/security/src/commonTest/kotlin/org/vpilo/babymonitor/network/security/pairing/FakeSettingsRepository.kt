@@ -22,7 +22,11 @@ internal class FakeSettingsRepository(
     override suspend fun <T : Any> save(
         setting: Setting<T>,
         value: T,
-    ) = values.update { it + (setting.id to value) }
+    ): Boolean {
+        val validatedValue = setting.validateChange(value) ?: return false
+        values.update { it + (setting.id to validatedValue) }
+        return true
+    }
 
     override fun <T : Any> saveDelayed(
         setting: Setting<T>,

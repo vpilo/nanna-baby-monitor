@@ -11,7 +11,7 @@ interface SettingsRepository {
     suspend fun <T : Any> save(
         setting: Setting<T>,
         value: T,
-    )
+    ): Boolean
 
     /**
      * Saves the [value] for [setting] after a predefined delay.

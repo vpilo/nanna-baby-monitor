@@ -71,12 +71,12 @@ internal class DefaultSettingsRepository(
     override suspend fun <T : Any> save(
         setting: Setting<T>,
         value: T,
-    ) {
+    ): Boolean {
         val validatedValue =
             setting.validateChange(value)
                 ?: run {
                     Logger.w(TAG) { "Validation failed for new value of '${setting.id}': keeping previous value." }
-                    return
+                    return false
                 }
         dataStore.edit { settings ->
             when (setting.type) {
@@ -101,6 +101,7 @@ internal class DefaultSettingsRepository(
                 }
             }
         }
+        return true
     }
 
     override fun <T : Any> saveDelayed(

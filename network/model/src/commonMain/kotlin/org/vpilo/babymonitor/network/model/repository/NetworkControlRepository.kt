@@ -10,4 +10,6 @@ interface NetworkControlRepository {
     val serverStateFlow: Flow<ServerState>
 
     suspend fun setLowLightBoostEnabled(enabled: Boolean)
+
+    suspend fun setSilenceDetectionThreshold(value: Int)
 }

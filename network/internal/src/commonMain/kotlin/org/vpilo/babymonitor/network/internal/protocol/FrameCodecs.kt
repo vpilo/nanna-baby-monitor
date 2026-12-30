@@ -60,8 +60,15 @@ sealed interface ClientMessage {
         override val key: Key = Key.LowLightBoost
     }
 
+    data class SilenceDetectionThreshold(
+        val value: Int,
+    ) : ClientMessage {
+        override val key: Key = Key.SilenceDetectionThreshold
+    }
+
     enum class Key {
         LowLightBoost,
+        SilenceDetectionThreshold,
     }
 }
 
@@ -69,12 +76,13 @@ fun encodeServerStateMessage(payload: ServerState): ByteArray =
     (
         "${ServerMessage.Key.State}\n${payload.captureMode}" +
             ",${payload.batteryLevel},${payload.signalQuality}" +
-            ",${payload.lowLightBoost}"
+            ",${payload.lowLightBoost},${payload.silenceDetectionThreshold}"
     ).encodeToByteArray()
 
 fun encodeClientControlRequestMessage(payload: ClientControlRequest): ByteArray =
     when (payload) {
         is ClientControlRequest.LowLightBoost -> "${ClientMessage.Key.LowLightBoost}\n${payload.enabled}"
+        is ClientControlRequest.SilenceDetectionThreshold -> "${ClientMessage.Key.SilenceDetectionThreshold}\n${payload.value}"
     }.encodeToByteArray()
 
 fun decodeServerMessage(data: ByteArray): ServerMessage {
@@ -83,7 +91,8 @@ fun decodeServerMessage(data: ByteArray): ServerMessage {
     val (key, payload) = content
     return when (key) {
         ServerMessage.Key.State.name -> {
-            val (captureMode, batteryLevel, signalQuality, lowLightBoost) = payload.split(',')
+            val (captureMode, batteryLevel, signalQuality, lowLightBoost, silenceDetectionThreshold) =
+                payload.split(',')
             ServerMessage.State(
                 ServerState(
                     isAvailableOnLocalNetwork = true, // Ignored by clients
@@ -92,6 +101,7 @@ fun decodeServerMessage(data: ByteArray): ServerMessage {
                     batteryLevel = batteryLevel.toIntOrNull() ?: DEVICE_STATE_DATA_UNAVAILABLE,
                     signalQuality = signalQuality.toIntOrNull() ?: DEVICE_STATE_DATA_UNAVAILABLE,
                     lowLightBoost = lowLightBoost.toBoolean(),
+                    silenceDetectionThreshold = silenceDetectionThreshold.toIntOrNull() ?: 0,
                 ),
             )
         }
@@ -110,6 +120,12 @@ fun decodeClientMessage(data: ByteArray): ClientMessage {
         ClientMessage.Key.LowLightBoost.name -> {
             ClientMessage.LowLightBoost(
                 enabled = payload.toBoolean(),
+            )
+        }
+
+        ClientMessage.Key.SilenceDetectionThreshold.name -> {
+            ClientMessage.SilenceDetectionThreshold(
+                value = payload.toInt(),
             )
         }
 

@@ -40,6 +40,13 @@ internal suspend fun DefaultWebSocketSession.controlServerWebSocket(
                                 is ClientMessage.LowLightBoost -> {
                                     serverStateDataSource.onLowLightBoostChangeRequested(message.enabled)
                                 }
+
+                                is ClientMessage.SilenceDetectionThreshold -> {
+                                    serverStateDataSource
+                                        .onSilenceDetectionThresholdChangeRequested(
+                                            message.value,
+                                        )
+                                }
                             }
                         }
                     }

@@ -16,8 +16,9 @@ internal class ServerStateDataSource(
         combine(
             _state,
             cameraInfoRepository.isLowLightBoostEnabled,
-        ) { state, isLowLightBoostEnabled ->
-            state.copy(lowLightBoost = isLowLightBoostEnabled)
+            cameraInfoRepository.silenceDetectionThreshold,
+        ) { state, isLowLightBoostEnabled, silenceDetectionThreshold ->
+            state.copy(lowLightBoost = isLowLightBoostEnabled, silenceDetectionThreshold = silenceDetectionThreshold)
         }
 
     val captureMode: CaptureMode
@@ -30,6 +31,11 @@ internal class ServerStateDataSource(
     suspend fun onLowLightBoostChangeRequested(enabled: Boolean) {
         Logger.i(TAG) { "Received light boost change to $enabled" }
         cameraInfoRepository.setLowLightBoostEnabled(enabled)
+    }
+
+    suspend fun onSilenceDetectionThresholdChangeRequested(value: Int) {
+        Logger.i(TAG) { "Received silence detection threshold change to $value" }
+        cameraInfoRepository.setSilenceDetectionThreshold(value)
     }
 
     private companion object {

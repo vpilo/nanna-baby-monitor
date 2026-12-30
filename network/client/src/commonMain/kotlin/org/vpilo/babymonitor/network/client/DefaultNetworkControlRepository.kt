@@ -10,4 +10,6 @@ internal class DefaultNetworkControlRepository(
     override val serverStateFlow: Flow<ServerState> = networkControlDataSource.serverState
 
     override suspend fun setLowLightBoostEnabled(enabled: Boolean) = networkControlDataSource.enableLowLightBoost(enabled)
+
+    override suspend fun setSilenceDetectionThreshold(value: Int) = networkControlDataSource.setSilenceDetectionThreshold(value)
 }

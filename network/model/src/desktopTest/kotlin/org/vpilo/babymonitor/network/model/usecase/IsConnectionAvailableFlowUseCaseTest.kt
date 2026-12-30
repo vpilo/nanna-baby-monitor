@@ -18,6 +18,8 @@ class IsConnectionAvailableFlowUseCaseTest {
                     override val serverStateFlow = states
 
                     override suspend fun setLowLightBoostEnabled(enabled: Boolean) = Unit
+
+                    override suspend fun setSilenceDetectionThreshold(value: Int) = Unit
                 }
             val available = IsConnectionAvailableFlowUseCase(control)()
             for ((state, expected) in listOf(

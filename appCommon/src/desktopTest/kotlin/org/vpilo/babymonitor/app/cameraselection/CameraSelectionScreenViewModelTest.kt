@@ -203,9 +203,11 @@ class CameraSelectionScreenViewModelTest {
         override suspend fun <T : Any> save(
             setting: Setting<T>,
             value: T,
-        ) {
+        ): Boolean {
             check(setting == Setting.ClientLastServerId)
-            lastId.value = value as String
+            val validatedValue = setting.validateChange(value) ?: return false
+            lastId.value = validatedValue as String
+            return true
         }
 
         override fun <T : Any> saveDelayed(
