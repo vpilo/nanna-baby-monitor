@@ -29,6 +29,7 @@ import kotlinx.coroutines.withTimeout
 import org.vpilo.babymonitor.model.Device
 import org.vpilo.babymonitor.model.NetworkAddress
 import org.vpilo.babymonitor.model.repository.DeviceId
+import org.vpilo.babymonitor.network.internal.protocol.DEVICE_PROTOCOL_VERSION
 import org.vpilo.babymonitor.network.internal.repository.InternalActiveSessionsRepository
 import org.vpilo.babymonitor.network.model.Constants
 import org.vpilo.babymonitor.network.model.Endpoints
@@ -77,7 +78,7 @@ class WebSocketConnectionHandlerTest {
     @Test
     fun deviceVersionMismatchIdentifiesOutdatedMonitor() =
         runBlocking {
-            assertVersionFailure(4000, "2", VersionMismatch.LOCAL_OUTDATED, false)
+            assertVersionFailure(4000, (DEVICE_PROTOCOL_VERSION + 1).toString(), VersionMismatch.LOCAL_OUTDATED, false)
         }
 
     @Test

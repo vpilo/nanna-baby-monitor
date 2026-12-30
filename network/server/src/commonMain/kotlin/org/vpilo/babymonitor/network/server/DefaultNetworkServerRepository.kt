@@ -74,7 +74,7 @@ internal class DefaultNetworkServerRepository(
     override val serverStateFlow: Flow<ServerState> = serverStateDataSource.state
 
     private val currentCaptureMode: CaptureMode
-        get() = serverStateDataSource.state.value.captureMode
+        get() = serverStateDataSource.captureMode
 
     private val scope: CoroutineScope = CoroutineScope(coroutineContext + SupervisorJob())
 

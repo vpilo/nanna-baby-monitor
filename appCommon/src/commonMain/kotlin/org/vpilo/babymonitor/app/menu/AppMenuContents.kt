@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.BrightnessMedium
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Devices
@@ -32,11 +31,10 @@ import babymonitor.appcommon.generated.resources.menu_report_issue_title
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.koin.core.module.dsl.viewModelOf
+import org.vpilo.babymonitor.app.menu.items.LowLightBoostMenuItem
 import org.vpilo.babymonitor.app.navigation.Route
 import org.vpilo.babymonitor.app.settings.KeepScreenOn
 import org.vpilo.babymonitor.camera.model.settings.CameraResolution
-import org.vpilo.babymonitor.camera.model.settings.LowLightBoost
-import org.vpilo.babymonitor.camera.model.settings.SilenceDetectionThreshold
 import org.vpilo.babymonitor.data.settings.AudioOutputRoute
 import org.vpilo.babymonitor.model.AppRole
 import org.vpilo.babymonitor.network.model.settings.RelayHost
@@ -83,15 +81,9 @@ fun ColumnScope.AppMenuContents(
             setting = Setting.CameraResolution,
             imageVector = vectorResource(Res.drawable.high_quality),
         )
-        MenuSettingItem(
-            setting = Setting.LowLightBoost,
-            imageVector = Icons.Default.BrightnessMedium,
-        )
-        MenuSettingItem(
-            setting = Setting.SilenceDetectionThreshold,
-            imageVector = Icons.Default.NoiseAware,
-        )
     }
+
+    LowLightBoostMenuItem()
 
     if (currentRole == AppRole.CLIENT) {
         if (PlatformAvailability.AndroidOnly.isSupportedOnCurrentPlatform) {

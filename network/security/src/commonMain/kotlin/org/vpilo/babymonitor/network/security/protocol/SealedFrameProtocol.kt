@@ -4,13 +4,17 @@ import io.ktor.websocket.Frame
 import io.ktor.websocket.WebSocketSession
 import org.vpilo.babymonitor.model.EncodedAudioStreamChunk
 import org.vpilo.babymonitor.model.EncodedVideoStreamChunk
+import org.vpilo.babymonitor.network.internal.protocol.ClientMessage
 import org.vpilo.babymonitor.network.internal.protocol.ServerMessage
 import org.vpilo.babymonitor.network.internal.protocol.decodeAudioFrame
+import org.vpilo.babymonitor.network.internal.protocol.decodeClientMessage
 import org.vpilo.babymonitor.network.internal.protocol.decodeServerMessage
 import org.vpilo.babymonitor.network.internal.protocol.decodeVideoFrame
 import org.vpilo.babymonitor.network.internal.protocol.encodeAudioFrame
-import org.vpilo.babymonitor.network.internal.protocol.encodeServerMessage
+import org.vpilo.babymonitor.network.internal.protocol.encodeClientControlRequestMessage
+import org.vpilo.babymonitor.network.internal.protocol.encodeServerStateMessage
 import org.vpilo.babymonitor.network.internal.protocol.encodeVideoFrame
+import org.vpilo.babymonitor.network.model.ClientControlRequest
 import org.vpilo.babymonitor.network.model.ServerState
 import org.vpilo.babymonitor.network.security.crypto.SessionFrameCipher
 
@@ -34,10 +38,18 @@ suspend fun WebSocketSession.protocolSendVideo(
 suspend fun WebSocketSession.protocolReceiveVideo(cipher: SessionFrameCipher): EncodedVideoStreamChunk =
     decodeVideoFrame(cipher.open(incoming.receive().data))
 
-suspend fun WebSocketSession.sendServerMessage(
+suspend fun WebSocketSession.sendServerStateMessage(
     payload: ServerState,
     cipher: SessionFrameCipher,
-) = send(Frame.Binary(fin = true, data = cipher.seal(encodeServerMessage(payload))))
+) = send(Frame.Binary(fin = true, data = cipher.seal(encodeServerStateMessage(payload))))
 
-suspend fun WebSocketSession.receiveServerMessage(cipher: SessionFrameCipher): ServerMessage =
+suspend fun WebSocketSession.receiveServerStateMessage(cipher: SessionFrameCipher): ServerMessage =
     decodeServerMessage(cipher.open(incoming.receive().data))
+
+suspend fun WebSocketSession.sendControlRequestMessage(
+    payload: ClientControlRequest,
+    cipher: SessionFrameCipher,
+) = send(Frame.Binary(fin = true, data = cipher.seal(encodeClientControlRequestMessage(payload))))
+
+suspend fun WebSocketSession.receiveControlRequestMessage(cipher: SessionFrameCipher): ClientMessage =
+    decodeClientMessage(cipher.open(incoming.receive().data))

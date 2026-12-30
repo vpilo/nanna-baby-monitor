@@ -25,7 +25,6 @@ import org.vpilo.babymonitor.model.repository.ConnectionState.ErrorReason
 import org.vpilo.babymonitor.model.repository.DeviceId
 import org.vpilo.babymonitor.model.repository.DeviceStateRepository
 import org.vpilo.babymonitor.model.repository.LocalClientDeviceRepository
-import org.vpilo.babymonitor.network.model.ServerState
 import org.vpilo.babymonitor.network.model.pairing.PairedDevice
 import org.vpilo.babymonitor.network.model.repository.DiscoveredDeviceCacheRepository
 import org.vpilo.babymonitor.network.model.repository.LocalDiscoveryClientRepository
@@ -164,7 +163,6 @@ class CameraSelectionScreenViewModelTest {
                 networkClientRepository =
                     object : NetworkClientRepository {
                         override val connectionStateFlow = connectionState
-                        override val serverStateFlow = emptyFlow<ServerState>()
 
                         override suspend fun connect(server: Device.Server) = error("The screen handles connection effects")
 

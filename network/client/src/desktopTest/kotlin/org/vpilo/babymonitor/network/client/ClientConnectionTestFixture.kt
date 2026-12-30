@@ -117,7 +117,6 @@ internal class ClientConnectionTestFixture(
     val dispatcher = executionDispatcher
     val repository =
         DefaultNetworkClientRepository(
-            networkControlDataSource = NetworkControlDataSource(),
             relayConfigurationRepository =
                 object : RelayConfigurationRepository {
                     override val relayConfiguration get() = relayFlow
