@@ -30,12 +30,12 @@ fun <T : Enum<*>> MenuSettingEnumItem(
 
     val viewModel: MenuSettingItemViewModel =
         koinViewModel(
-            //     key = setting.id.value,
+            key = setting.id.value,
             parameters = { parametersOf(setting) },
         )
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
 
-    MenuItem(
+    BaseMenuItem(
         modifier = modifier,
         imageVector = imageVector,
         title = stringResource(checkNotNull(setting.name) { "Name cannot be null when displaying setting ${setting.id}" }),

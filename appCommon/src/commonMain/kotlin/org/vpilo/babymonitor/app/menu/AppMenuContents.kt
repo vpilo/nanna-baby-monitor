@@ -47,7 +47,7 @@ import org.vpilo.babymonitor.settings.model.PlatformAvailability
 import org.vpilo.babymonitor.settings.model.Setting
 import org.vpilo.babymonitor.settings.model.isSupportedOnCurrentPlatform
 import org.vpilo.babymonitor.settings.model.settings.DeviceName
-import org.vpilo.babymonitor.settings.presentation.composables.MenuItem
+import org.vpilo.babymonitor.settings.presentation.composables.BaseMenuItem
 import org.vpilo.babymonitor.settings.presentation.composables.MenuSettingEnumItem
 import org.vpilo.babymonitor.settings.presentation.composables.MenuSettingItem
 import org.vpilo.babymonitor.settings.presentation.composables.MenuSettingItemViewModel
@@ -55,13 +55,13 @@ import org.vpilo.babymonitor.settings.presentation.composables.MenuSettingItemVi
 @Composable
 fun ColumnScope.AppMenuContents(
     currentRole: AppRole,
-    showDisconnect: Boolean,
+    isConnected: Boolean,
     onNavigateTo: (Route, popUpTo: Route?) -> Unit,
     onSendErrorReport: () -> Unit,
     onDisconnect: () -> Unit,
 ) {
-    if (currentRole == AppRole.CLIENT && showDisconnect) {
-        MenuItem(
+    if (currentRole == AppRole.CLIENT && isConnected) {
+        BaseMenuItem(
             imageVector = vectorResource(Res.drawable.disconnect),
             title = stringResource(Res.string.menu_disconnect_title),
             description = stringResource(Res.string.menu_disconnect_description),
@@ -69,7 +69,7 @@ fun ColumnScope.AppMenuContents(
         )
     }
 
-    MenuItem(
+    BaseMenuItem(
         imageVector = Icons.Default.Devices,
         title = stringResource(Res.string.menu_paired_devices_title),
         description = stringResource(Res.string.menu_paired_devices_description),
@@ -125,14 +125,14 @@ fun ColumnScope.AppMenuContents(
 
     MenuDivider()
 
-    MenuItem(
+    BaseMenuItem(
         imageVector = Icons.Default.BugReport,
         title = stringResource(Res.string.menu_report_issue_title),
         description = stringResource(Res.string.menu_report_issue_description),
         onClick = onSendErrorReport,
     )
 
-    MenuItem(
+    BaseMenuItem(
         imageVector = Icons.Default.SwapHoriz,
         title = stringResource(Res.string.menu_change_role_title),
         description = stringResource(Res.string.menu_change_role_description),
@@ -147,7 +147,7 @@ fun ColumnScope.AppMenuContents(
             PlatformAvailability.AndroidOnly.isSupportedOnCurrentPlatform -> Res.string.menu_quit_android
             else -> error("Unsupported platform")
         }
-    MenuItem(
+    BaseMenuItem(
         imageVector = Icons.AutoMirrored.Filled.ExitToApp,
         title = stringResource(quitLabel),
         onClick = {
@@ -169,7 +169,7 @@ private fun AppMenuContentsServerPreview() =
         Column {
             AppMenuContents(
                 currentRole = AppRole.SERVER,
-                showDisconnect = true,
+                isConnected = true,
                 onNavigateTo = { _, _ -> },
                 onSendErrorReport = {},
                 onDisconnect = {},
@@ -188,7 +188,7 @@ private fun AppMenuContentsClientPreview() =
         Column {
             AppMenuContents(
                 currentRole = AppRole.CLIENT,
-                showDisconnect = true,
+                isConnected = true,
                 onNavigateTo = { _, _ -> },
                 onSendErrorReport = {},
                 onDisconnect = {},
