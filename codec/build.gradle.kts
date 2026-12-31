@@ -28,6 +28,7 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.core)
+            implementation(libs.concentus)
         }
         val desktopMain = getByName("desktopMain")
         desktopMain.dependencies {

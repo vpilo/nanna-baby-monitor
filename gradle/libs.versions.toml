@@ -33,6 +33,7 @@ guava = "33.8.0-android"
 webcam-capture = "0.3.12"
 javacpp = "1.5.14"
 ffmpeg = "8.1.2-1.5.14"
+concentus = "1.0.2"
 
 cryptography = "0.6.0"
 qrose = "1.3.1"
@@ -82,6 +83,7 @@ guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
 webcam-capture = { group = "com.github.sarxos", name = "webcam-capture", version.ref = "webcam-capture" }
 javacpp = { group = "org.bytedeco", name = "javacpp", version.ref = "javacpp" }
 ffmpeg = { group = "org.bytedeco", name = "ffmpeg", version.ref = "ffmpeg" }
+concentus = { module = "io.github.jaredmdobson:concentus", version.ref = "concentus" }
 
 kotlinx-coroutines = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-jvm = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }

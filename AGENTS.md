@@ -24,7 +24,8 @@ Key features:
 - **`model`** - Domain types, repository interfaces, flow typealiases (`AudioFrameFlow`, `StreamingVideoFlow`), and `SharedResourceHolder`
   base class.
 - **`data`** - Generic use repository implementations (e.g. `DefaultAppRoleRepository`).
-- **`codec`** - `expect/actual` audio/video encoder/decoder. Desktop uses FFmpeg (JavaCPP/bytedeco); Android uses platform MediaCodec.
+- **`codec`** - `expect/actual` audio/video encoder/decoder. Desktop uses FFmpeg (JavaCPP/bytedeco); Android uses platform MediaCodec,
+  with Concentus as the software Opus encoder for devices that lack one (Android 8-9).
   Bundles the FFmpeg natives of one platform only, the host's unless `-Pjavacpp.platform=<classifier>` says otherwise.
 - **`camera:model`** - Capture repository interfaces (`VideoCaptureRepository`, `AudioCaptureRepository`).
 - **`camera:data`** - `expect/actual` data sources. Desktop uses `webcam-capture`; Android uses CameraX.
