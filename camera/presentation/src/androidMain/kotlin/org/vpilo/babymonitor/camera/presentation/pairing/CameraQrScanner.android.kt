@@ -46,6 +46,8 @@ actual fun CameraQrScanner(
         }
     }
 
+    if (!state.isCameraAvailable) return
+
     Box(
         modifier =
             modifier

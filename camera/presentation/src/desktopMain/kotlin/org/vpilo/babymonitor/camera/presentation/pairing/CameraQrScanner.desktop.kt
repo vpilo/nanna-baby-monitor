@@ -42,6 +42,8 @@ actual fun CameraQrScanner(
         }
     }
 
+    if (!state.isCameraAvailable) return
+
     val frame = cameraFrame
     Box(
         modifier =

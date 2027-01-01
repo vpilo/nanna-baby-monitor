@@ -1,5 +1,2 @@
-Teruggezet naar een oudere versie van de camerasoftware vanwege instabiliteit van de laatste update.
-Mogelijk een probleem met verkeerde camerarotatie verholpen.
-Het openen van het menu onderbreekt de videostream niet meer.
-Huidige positie wordt getoond tijdens het verschuiven van het camerabeeld.
-Verbeterde afhandeling van de terugknop en het teruggebaar.
+De app werkt nu ook op macOS en Windows.
+Ondersteuning toegevoegd voor apparaten zonder camera, om ze alleen te gebruiken om mee te kijken.

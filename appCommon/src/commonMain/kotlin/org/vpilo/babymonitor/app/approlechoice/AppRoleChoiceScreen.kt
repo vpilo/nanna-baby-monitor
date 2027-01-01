@@ -3,11 +3,15 @@ package org.vpilo.babymonitor.app.approlechoice
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +30,7 @@ import babymonitor.appcommon.generated.resources.app_role_choice_presentation_de
 import babymonitor.appcommon.generated.resources.app_role_choice_presentation_title
 import babymonitor.appcommon.generated.resources.app_role_choice_prompt
 import babymonitor.appcommon.generated.resources.app_role_monitor
+import babymonitor.appcommon.generated.resources.app_role_no_camera
 import babymonitor.appcommon.generated.resources.app_role_record
 import babymonitor.appcommon.generated.resources.role_recorder
 import babymonitor.appcommon.generated.resources.role_watcher
@@ -57,6 +62,7 @@ fun AppRoleChoiceScreen(
     AppRoleChoiceScreenContent(
         modifier = modifier.fillMaxSize(),
         disabledRole = state.disabledRole,
+        hasNoCamera = state.hasNoCamera,
         onRoleChosen = {
             viewModel.send(AppRoleChoiceScreenAction.RoleChosen(it))
         },
@@ -67,6 +73,7 @@ fun AppRoleChoiceScreen(
 private fun AppRoleChoiceScreenContent(
     modifier: Modifier = Modifier,
     disabledRole: AppRole?,
+    hasNoCamera: Boolean,
     onRoleChosen: (role: AppRole) -> Unit,
 ) {
     ScrollableBox(modifier = modifier) {
@@ -102,7 +109,7 @@ private fun AppRoleChoiceScreenContent(
 
             Button(
                 onClick = { onRoleChosen(AppRole.SERVER) },
-                enabled = disabledRole != AppRole.SERVER,
+                enabled = disabledRole != AppRole.SERVER && !hasNoCamera,
             ) {
                 Image(
                     modifier = Modifier.size(Theme.Sizes.IconLarge),
@@ -118,6 +125,23 @@ private fun AppRoleChoiceScreenContent(
                 )
                 if (disabledRole == AppRole.SERVER) {
                     LoadingIcon()
+                }
+            }
+            if (hasNoCamera) {
+                Row(
+                    modifier = Modifier.padding(horizontal = Theme.Paddings.Medium),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        modifier = Modifier.padding(end = Theme.Paddings.Medium),
+                        imageVector = Icons.Default.Warning,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                    Text(
+                        text = stringResource(Res.string.app_role_no_camera),
+                        color = MaterialTheme.colorScheme.error,
+                    )
                 }
             }
 
@@ -159,6 +183,7 @@ private fun AppRoleChoiceScreenPreview() =
             AppRoleChoiceScreenContent(
                 modifier = Modifier.fillMaxSize(),
                 disabledRole = null,
+                hasNoCamera = false,
                 onRoleChosen = {},
             )
         }
@@ -172,6 +197,7 @@ private fun AppRoleChoiceScreenDarkPreview() =
             AppRoleChoiceScreenContent(
                 modifier = Modifier.fillMaxSize(),
                 disabledRole = null,
+                hasNoCamera = false,
                 onRoleChosen = {},
             )
         }
@@ -179,12 +205,27 @@ private fun AppRoleChoiceScreenDarkPreview() =
 
 @Preview
 @Composable
-private fun AppRoleChoiceScreenDisabledServerPreview() =
+private fun AppRoleChoiceScreenNoCameraPreview() =
     AppPreviewTheme {
         Column {
             AppRoleChoiceScreenContent(
                 modifier = Modifier.fillMaxSize(),
-                disabledRole = AppRole.SERVER,
+                disabledRole = null,
+                hasNoCamera = true,
+                onRoleChosen = {},
+            )
+        }
+    }
+
+@Preview
+@Composable
+private fun AppRoleChoiceScreenDisabledClientPreview() =
+    AppPreviewTheme {
+        Column {
+            AppRoleChoiceScreenContent(
+                modifier = Modifier.fillMaxSize(),
+                disabledRole = AppRole.CLIENT,
+                hasNoCamera = false,
                 onRoleChosen = {},
             )
         }

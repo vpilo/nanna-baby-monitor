@@ -4,6 +4,8 @@ import babymonitor.appcommon.generated.resources.Res
 import babymonitor.appcommon.generated.resources.server_mode_audio_and_video
 import babymonitor.appcommon.generated.resources.server_mode_audio_only
 import babymonitor.appcommon.generated.resources.server_mode_video_only
+import babymonitor.appcommon.generated.resources.setting_keep_screen_on_description
+import babymonitor.appcommon.generated.resources.setting_keep_screen_on_title
 import org.vpilo.babymonitor.model.CaptureMode
 import org.vpilo.babymonitor.model.settings.SettingId
 import org.vpilo.babymonitor.settings.model.Setting
@@ -47,5 +49,14 @@ val Setting.Companion.ClientLastServerId by makeSetting {
     Setting.makeString(
         id = SettingId("client_last_server_id"),
         default = "",
+    )
+}
+
+val Setting.Companion.KeepScreenOn by makeSetting {
+    Setting.makeBoolean(
+        id = SettingId("keep_screen_on"),
+        name = Res.string.setting_keep_screen_on_title,
+        description = Res.string.setting_keep_screen_on_description,
+        default = true,
     )
 }

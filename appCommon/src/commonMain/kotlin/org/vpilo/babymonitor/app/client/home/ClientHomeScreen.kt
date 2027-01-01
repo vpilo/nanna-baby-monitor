@@ -17,6 +17,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import babymonitor.appcommon.generated.resources.Res
@@ -76,8 +77,9 @@ fun ClientHomeScreen(
         }
     }
 
+    val mainModifier = if (state.keepScreenOn) modifier.keepScreenOn() else modifier
     AppDestination(
-        modifier = modifier.fillMaxSize(),
+        modifier = mainModifier.fillMaxSize(),
         title = title,
         mainAction = AppDestinationMainAction.Menu,
         onMainActionClicked = {

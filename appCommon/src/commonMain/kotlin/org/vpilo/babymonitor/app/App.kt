@@ -149,7 +149,7 @@ private fun NavGraphBuilder.navigationRoutes(
 ) {
     composable<Route.Onboarding> {
         OnboardingScreen(
-            onSavedRole = { role ->
+            onRoleSelected = { role ->
                 when (role) {
                     AppRole.SERVER -> {
                         onNavigateTo(Route.CameraPermissionCheck, Route.Onboarding)

@@ -1,5 +1,2 @@
-Restored older camera library due to instability of latest update.
-Possibly fixed an incorrect camera rotation issue.
-Opening the menu now doesn't interrupt the video stream.
-Show current position while panning the camera feed.
-Improved handling of back button and gesture.
+The app now also runs on macOS and Windows.
+Added support for devices without a camera, to use them only for watching.

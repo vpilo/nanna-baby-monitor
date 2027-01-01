@@ -5,4 +5,4 @@ import kotlin.coroutines.CoroutineContext
 
 expect class CameraQrScannerViewModel(
     coroutineContext: CoroutineContext,
-) : AppViewModel<Unit, Unit, CameraQrScannerEffect>
+) : AppViewModel<Unit, CameraQrScannerState, CameraQrScannerEffect>

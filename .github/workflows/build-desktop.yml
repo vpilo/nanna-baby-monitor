@@ -96,7 +96,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force appDesktop/build/windows | Out-Null
-          Compress-Archive -Path appDesktop/build/compose/binaries/main-release/app/org.vpilo.babymonitor `
+          Compress-Archive -Path "appDesktop/build/compose/binaries/main-release/app/Nanna Baby Monitor" `
             -DestinationPath "appDesktop/build/windows/org.vpilo.babymonitor-${{ inputs.platform }}-$env:GITHUB_REF_NAME.zip"
 
       - name: Rename release DMG

@@ -11,7 +11,7 @@ import org.vpilo.babymonitor.presentation.composables.LoadingBox
 @Composable
 fun OnboardingScreen(
     modifier: Modifier = Modifier,
-    onSavedRole: (role: AppRole) -> Unit,
+    onRoleSelected: (role: AppRole) -> Unit,
     viewModel: OnboardingScreenViewModel = koinViewModel(),
 ) {
     // Keep the VM subscribed.
@@ -20,7 +20,7 @@ fun OnboardingScreen(
     LaunchedEffect(viewModel.effectsFlow) {
         viewModel.effectsFlow.collect { effect ->
             when (effect) {
-                is OnboardingScreenEffect.SavedRole -> onSavedRole(effect.role)
+                is OnboardingScreenEffect.RoleSelected -> onRoleSelected(effect.role)
             }
         }
     }

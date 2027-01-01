@@ -17,15 +17,15 @@ import io.ktor.server.websocket.webSocket
 import io.ktor.websocket.CloseReason
 import io.ktor.websocket.WebSocketSession
 import io.ktor.websocket.close
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.vpilo.babymonitor.model.AppRole
 import org.vpilo.babymonitor.model.Device
 import org.vpilo.babymonitor.model.NetworkAddress
@@ -57,111 +57,104 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
+/**
+ * Runs against a real TLS camera, while every repository coroutine shares the test scheduler, so retry delays
+ * elapse in virtual time.
+ */
 class ReconnectionTest {
     @Test
     fun aDroppedConnectionRestoresAnAuthenticatedSession() =
-        runBlocking {
-            withCamera {
-                connect()
-                dropConnection()
-                awaitConnection(2)
-            }
+        runCameraTest {
+            connect()
+            dropConnection()
+            awaitConnection(2)
         }
 
     @Test
     fun reconnectionSurvivesTwoUnsuccessfulAttempts() =
-        runBlocking {
-            withCamera {
-                connect()
-                rejectedAttempts.set(2)
-                dropConnection()
-                awaitConnection(4)
-                assertEquals(4, attempts.get())
-            }
+        runCameraTest {
+            connect()
+            rejectedAttempts.set(2)
+            dropConnection()
+            awaitConnection(4)
+            assertEquals(4, attempts.get())
         }
 
     @Test
     fun aSuccessfulReconnectionRestoresTheRetryBudgetForTheNextDrop() =
-        runBlocking {
-            withCamera {
-                connect()
-                rejectedAttempts.set(2)
-                dropConnection()
-                awaitConnection(4)
-                rejectedAttempts.set(2)
-                dropConnection()
-                awaitConnection(7)
-            }
+        runCameraTest {
+            connect()
+            rejectedAttempts.set(2)
+            dropConnection()
+            awaitConnection(4)
+            rejectedAttempts.set(2)
+            dropConnection()
+            awaitConnection(7)
         }
 
     @Test
     fun revokedPairingStopsReconnection() =
-        runBlocking {
-            withCamera {
-                connect()
-                revokePairing()
-                val disconnected =
-                    withTimeout(5.seconds) {
-                        repository.connectionStateFlow.first { it is ConnectionState.Disconnected }
-                    }
-                assertEquals(ConnectionState.Disconnected(ConnectionState.ErrorReason.PairingRevoked), disconnected)
-                delay(3_500.milliseconds)
-                assertEquals(1, attempts.get())
-            }
+        runCameraTest {
+            connect()
+            revokePairing()
+            val disconnected = repository.connectionStateFlow.first { it is ConnectionState.Disconnected }
+            assertEquals(ConnectionState.Disconnected(ConnectionState.ErrorReason.PairingRevoked), disconnected)
+            delay(Constants.RECONNECTION_TIMEOUT * 2)
+            assertEquals(1, transportRuns.get())
         }
 
     @Test
     fun anUnavailableCameraIsRetriedThreeTimesBeforeGivingUp() =
-        runBlocking {
-            withCamera {
-                connect()
-                rejectedAttempts.set(10)
-                dropConnection()
-                val disconnected =
-                    withTimeout(20.seconds) {
-                        repository.connectionStateFlow.first { it is ConnectionState.Disconnected }
-                    }
-                assertEquals(ConnectionState.Disconnected(ConnectionState.ErrorReason.ServerNotFound), disconnected)
-                assertEquals(4, attempts.get())
-                assertEquals(0, activeSessions.get())
-            }
+        runCameraTest {
+            connect()
+            rejectedAttempts.set(10)
+            dropConnection()
+            val disconnected = repository.connectionStateFlow.first { it is ConnectionState.Disconnected }
+            assertEquals(ConnectionState.Disconnected(ConnectionState.ErrorReason.ServerNotFound), disconnected)
+            assertEquals(4, attempts.get())
+            assertEquals(0, activeSessions.get())
         }
 
     @Test
     fun manuallyDisconnectingCancelsPendingReconnection() =
-        runBlocking {
-            withCamera {
-                connect()
-                dropConnection()
-                repository.disconnect()
-                delay(3_500.milliseconds)
-                assertEquals(1, attempts.get())
-                assertEquals(
-                    ConnectionState.Disconnected(ConnectionState.ErrorReason.ClientQuit),
-                    repository.connectionStateFlow.first(),
-                )
+        runCameraTest {
+            connect()
+            dropConnection()
+            repository.disconnect()
+            delay(Constants.RECONNECTION_TIMEOUT * 2)
+            assertEquals(1, transportRuns.get())
+            assertEquals(
+                ConnectionState.Disconnected(ConnectionState.ErrorReason.ClientQuit),
+                repository.connectionStateFlow.first(),
+            )
+        }
+
+    /**
+     * Virtual timeouts would fire while the scheduler idles waiting for the real sockets, so the only timeout is
+     * the wall-clock guard of [runTest] against a hung connection.
+     */
+    private fun runCameraTest(test: suspend Camera.() -> Unit) =
+        runTest(timeout = 10.seconds) {
+            val camera = Camera(StandardTestDispatcher(testScheduler))
+            try {
+                camera.test()
+            } finally {
+                camera.repository.disconnect()
+                camera.server.stop(0, 0)
             }
         }
 
-    private suspend fun withCamera(test: suspend Camera.() -> Unit) {
-        val camera = Camera()
-        try {
-            withTimeout(25.seconds) { camera.test() }
-        } finally {
-            camera.repository.disconnect()
-            camera.server.stop(0, 0)
-        }
-    }
-
-    private class Camera {
+    private class Camera(
+        dispatcher: CoroutineDispatcher,
+    ) {
         val device = Device.LocalServer(Uuid.random(), "Nursery", NetworkAddress("127.0.0.1"))
         val attempts = AtomicInteger()
         val rejectedAttempts = AtomicInteger()
         val activeSessions = AtomicInteger()
+        val transportRuns = AtomicInteger()
         private val sessions = Channel<DefaultWebSocketServerSession>(Channel.UNLIMITED)
         private val sharedSecret = ByteArray(32) { it.toByte() }
         private val keyStore =
@@ -235,17 +228,10 @@ class ReconnectionTest {
                     object : LocalClientDeviceRepository {
                         override val localDevice = flowOf(Device.Client(Uuid.random(), "Monitor"))
                     },
-                coroutineContext = Dispatchers.Default,
-                foregroundContext = Dispatchers.Default,
+                coroutineContext = dispatcher,
+                foregroundContext = dispatcher,
                 foregroundLinkFactory = { BackgroundServiceLink(AppRole.CLIENT, it) },
-                transport =
-                    DefaultClientConnectionTransport(
-                        controlDataSource,
-                        NetworkAudioDataSource(),
-                        NetworkVideoDataSource(),
-                        pairingStorage,
-                        ledger,
-                    ),
+                transport = CountingTransport(),
                 audioDemand = MutableStateFlow(false),
                 videoDemand = MutableStateFlow(false),
             )
@@ -296,23 +282,41 @@ class ReconnectionTest {
                 },
             ).start(wait = false)
 
+        /** Counts on the client side, so that a retry firing in virtual time is seen before its request is sent. */
+        private inner class CountingTransport : ClientConnectionTransport {
+            private val transport =
+                DefaultClientConnectionTransport(
+                    controlDataSource,
+                    NetworkAudioDataSource(),
+                    NetworkVideoDataSource(),
+                    pairingStorage,
+                    ledger,
+                )
+
+            override suspend fun run(
+                target: Device.Server,
+                setup: ClientConnectionSetup,
+                endpointPath: String,
+                onAuthenticated: () -> Unit,
+            ) {
+                transportRuns.incrementAndGet()
+                transport.run(target, setup, endpointPath, onAuthenticated)
+            }
+        }
+
         suspend fun connect() {
             repository.connect(device)
             awaitConnection(1)
         }
 
         suspend fun awaitConnection(attempt: Int) {
-            withTimeout(15.seconds) {
-                repository.serverStateFlow.first { it.batteryLevel == attempt }
-                assertEquals(ConnectionState.Connected(device), repository.connectionStateFlow.first())
-            }
+            repository.serverStateFlow.first { it.batteryLevel == attempt }
+            assertEquals(ConnectionState.Connected(device), repository.connectionStateFlow.first())
         }
 
         suspend fun dropConnection() {
             sessions.receive().close(CloseReason(CloseReason.Codes.GOING_AWAY, "Connection lost"))
-            withTimeout(5.seconds) {
-                repository.connectionStateFlow.first { it is ConnectionState.Reconnecting }
-            }
+            repository.connectionStateFlow.first { it is ConnectionState.Reconnecting }
         }
 
         suspend fun revokePairing() {
