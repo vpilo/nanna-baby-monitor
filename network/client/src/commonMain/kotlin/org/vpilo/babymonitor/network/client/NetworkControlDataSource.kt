@@ -5,7 +5,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.vpilo.babymonitor.common.Logger
 import org.vpilo.babymonitor.network.model.ClientControlRequest
 import org.vpilo.babymonitor.network.model.ServerState
 

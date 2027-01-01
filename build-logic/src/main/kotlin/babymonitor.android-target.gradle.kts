@@ -13,6 +13,10 @@ val androidCompileSdk =
     libs.versions.android.compileSdk
         .get()
         .toInt()
+val androidCompileSdkMinor =
+    libs.versions.android.compileSdkMinor
+        .get()
+        .toInt()
 
 plugins.withId(
     libs.plugins.androidLibrary
@@ -26,6 +30,11 @@ plugins.withId(
         with(extensions.getByName("android") as KotlinMultiplatformAndroidLibraryTarget) {
             minSdk = androidMinSdk
             compileSdk = androidCompileSdk
+            compileSdk {
+                release(androidCompileSdk) {
+                    minorApiLevel = androidCompileSdkMinor
+                }
+            }
             compilerOptions {
                 jvmTarget.set(JvmTarget.fromTarget(jvmVersion))
             }

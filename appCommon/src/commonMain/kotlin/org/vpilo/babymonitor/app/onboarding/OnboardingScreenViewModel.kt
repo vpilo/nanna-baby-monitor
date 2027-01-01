@@ -3,7 +3,6 @@ package org.vpilo.babymonitor.app.onboarding
 import androidx.compose.runtime.Stable
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.app.settings.IsFirstRun
 import org.vpilo.babymonitor.camera.model.CameraInfoRepository
