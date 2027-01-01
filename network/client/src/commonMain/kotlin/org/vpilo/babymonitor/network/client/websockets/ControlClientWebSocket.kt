@@ -1,7 +1,6 @@
 package org.vpilo.babymonitor.network.client.websockets
 
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.vpilo.babymonitor.common.Logger

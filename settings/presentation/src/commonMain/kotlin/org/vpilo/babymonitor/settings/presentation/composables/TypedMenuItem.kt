@@ -2,8 +2,10 @@ package org.vpilo.babymonitor.settings.presentation.composables
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import babymonitor.settings.presentation.generated.resources.Res
@@ -51,11 +53,18 @@ fun IntRangeMenuItem(
         description = description,
         bottomContent = {
             val floatRange = range.first.toFloat()..range.last.toFloat()
+            val sliderState =
+                remember(floatRange) {
+                    SliderState(
+                        value = value.toFloat(),
+                        steps = (floatRange.endInclusive - floatRange.start - 1).toInt(),
+                        trackRange = floatRange,
+                    )
+                }
+            sliderState.value = value.toFloat()
             Slider(
+                state = sliderState,
                 modifier = Modifier.fillMaxWidth(.95f),
-                value = value.toFloat(),
-                valueRange = floatRange,
-                steps = (floatRange.endInclusive - floatRange.start - 1).toInt(),
                 onValueChange = { onValueChanged(it.toInt()) },
             )
             if (showValue) {

@@ -74,6 +74,7 @@ actual class AudioDecoder actual constructor(
                                     break
                                 } finally {
                                     runCatching { codec.releaseOutputBuffer(out.index, false) }
+                                        .onFailure { Logger.w(TAG, it) { "Failed to release audio output buffer" } }
                                 }
                             }
                         }

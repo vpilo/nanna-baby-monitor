@@ -9,6 +9,7 @@ slf4j = "2.0.20"
 
 #noinspection UnusedVersionCatalogEntry
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 #noinspection UnusedVersionCatalogEntry
 android-minSdk = "26"
 #noinspection UnusedVersionCatalogEntry

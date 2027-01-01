@@ -107,6 +107,7 @@ object ErrorRecorder {
             throw throwable
         }
 
+    @Suppress("UNUSED_RESULT")
     private fun installUncaughtExceptionHandler() {
         if (isUncaughtExceptionHandlerInstalled) return
         isUncaughtExceptionHandlerInstalled = true
@@ -140,6 +141,7 @@ object ErrorRecorder {
         hasRecordedFatalError = true
     }
 
+    @Suppress("UNUSED_RESULT")
     @Synchronized
     private fun flush() {
         if (hasRecordedFatalError) return

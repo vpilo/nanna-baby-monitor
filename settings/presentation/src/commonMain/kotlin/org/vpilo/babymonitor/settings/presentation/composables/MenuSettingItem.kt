@@ -14,10 +14,12 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
@@ -92,11 +94,18 @@ fun <T : Any> MenuSettingItem(
                 Int::class if setting.limits != null -> {
                     val range = checkNotNull(setting.limits).let { it.first.toFloat()..it.last.toFloat() }
                     Logger.w("MenuSettingItem") { "Using Slider for Int setting ${setting.id} with limits $range" }
+                    val sliderState =
+                        remember(range) {
+                            SliderState(
+                                value = (state.value as Int).toFloat(),
+                                steps = (range.endInclusive - range.start - 1).toInt(),
+                                trackRange = range,
+                            )
+                        }
+                    sliderState.value = (state.value as Int).toFloat()
                     Slider(
+                        state = sliderState,
                         modifier = Modifier.fillMaxWidth(.95f),
-                        value = (state.value as Int).toFloat(),
-                        valueRange = range,
-                        steps = (range.endInclusive - range.start - 1).toInt(),
                         onValueChange = {
                             viewModel.send(MenuSettingItemAction.SetValue(it.toInt()))
                         },
