@@ -1,2 +1,7 @@
+Aggiorna fotocamera e client insieme: le versioni precedenti non possono più connettersi.
 L'app ora funziona anche su macOS e Windows.
 Aggiunto supporto a dispositivi senza fotocamera per solo guardare.
+Migliorato il passaggio tra i ruoli di fotocamera e monitor.
+Gestione delle finestre su desktop semplificata.
+Aggiunta l'opzione per tenere lo schermo acceso durante lo streaming video.
+Dai client ora si controllano la luminosità in luce scarsa e la soglia di rilevamento del silenzio.

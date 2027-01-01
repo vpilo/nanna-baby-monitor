@@ -1,2 +1,7 @@
+Werk alle camera's en clients samen bij; oudere versies kunnen niet meer verbinden.
 De app werkt nu ook op macOS en Windows.
 Ondersteuning toegevoegd voor apparaten zonder camera, om ze alleen te gebruiken om mee te kijken.
+Verbeterd schakelen tussen de camera- en monitorrol.
+Vensterbeheer op desktop vereenvoudigd.
+Optie toegevoegd om het scherm aan te laten tijdens video-streaming.
+Lichtversterking in het donker en de drempel voor stiltedetectie zijn nu ook bedienbaar vanaf de clients.

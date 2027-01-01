@@ -1,2 +1,7 @@
+Update all cameras and clients together; older versions can no longer connect.
 The app now also runs on macOS and Windows.
 Added support for devices without a camera, to use them only for watching.
+Improved switching between camera and monitor roles.
+Simplify window management on desktop.
+Add option to keep the screen on during video streaming.
+Allow controlling low light boost and silence detection from the clients.
